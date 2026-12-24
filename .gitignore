@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Data, checkpoints, logs, and weights
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.parquet
+*.mgf
+*.xz
+*.gz
+*.tar
+*.zip
+*.log
+wandb/
+checkpoints/
+results/
+data/
+weight/
+
+# Secrets & local env
+.env
+*.pem
+*.key
+id_ed25519*
+id_rsa*
+.vscode/
+.idea/
+.DS_Store
