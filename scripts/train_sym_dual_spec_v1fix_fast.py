@@ -51,7 +51,86 @@ from instanovo.utils.residues import ResidueSet
 from instanovo_fm.downstream.de_novo_sequencing.data import DownstreamDeNovoDataProcessor
 from sym_dual_spec_v1fix_fast_model import SymDualSpecFast
 from train_fm_in12_dual_stream_v2 import build_collate_fn
-from train_sym_dual_spec_v1fix import evaluate_validation, get_cosine_lr_mult
+from train_sym_dual_spec_v1fix import get_cosine_lr_mult
+
+
+@torch.no_grad()
+def evaluate_validation_amp(
+    model: torch.nn.Module,
+    val_loader: DataLoader,
+    device: torch.device,
+    max_batches: int = 120,
+    amp_dtype: Optional[torch.dtype] = None,
+    eval_mode: str = "val",
+) -> Dict[str, Any]:
+    """Dtype-safe validation loop (supports TF32/FP32, FP16, and BF16)."""
+    was_training = model.training
+    model.eval()
+    ce_cp = ce_np = ce_cd = ce_nd = ctc_sum = 0.0
+    ok_cp = ok_np = ok_cd = ok_nd = tot_p = tot_d = n_batches = 0
+
+    for batch in val_loader:
+        if batch is None:
+            continue
+        if n_batches >= max_batches:
+            break
+        sp = batch["spectra"].to(device, non_blocking=True)
+        pr = batch["precursors"].to(device, non_blocking=True)
+        sm = batch["spectra_mask"].to(device, non_blocking=True)
+        pep = batch["peptides"].to(device, non_blocking=True)
+        tl = batch["target_lengths"].to(device, non_blocking=True)
+
+        val_amp = (
+            torch.amp.autocast("cuda", dtype=amp_dtype)
+            if (amp_dtype is not None and device.type == "cuda")
+            else torch.amp.autocast("cuda", enabled=False)
+        )
+        with val_amp:
+            out = model(sp, pr, sm, pep, tl, eval_mode=eval_mode)
+        with torch.amp.autocast("cuda", enabled=False):
+            ctc_val = model.compute_ctc_loss(out["nar_ctc_logits"], out["peptides_fwd"], tl)
+
+        ctc_sum += float(ctc_val.item())
+        lcp, lnp = out["logits_c_pure"].float(), out["logits_n_pure"].float()
+        lcd, lnd = out["logits_c_dual"].float(), out["logits_n_dual"].float()
+        tcp, tnp = out["targets_c_pure"], out["targets_n_pure"]
+        tcd, tnd = out["targets_c_dual"], out["targets_n_dual"]
+
+        vp = tcp != 0
+        vpn = tnp != 0
+        vd = tcd != 0
+        ce_cp += float(F.cross_entropy(lcp[vp], tcp[vp]).item())
+        ce_np += float(F.cross_entropy(lnp[vpn], tnp[vpn]).item())
+        ce_cd += float(F.cross_entropy(lcd[vd], tcd[vd]).item())
+        ce_nd += float(F.cross_entropy(lnd[vd], tnd[vd]).item())
+        ok_cp += int((lcp[vp].argmax(-1) == tcp[vp]).sum().item())
+        ok_np += int((lnp[vpn].argmax(-1) == tnp[vpn]).sum().item())
+        ok_cd += int((lcd[vd].argmax(-1) == tcd[vd]).sum().item())
+        ok_nd += int((lnd[vd].argmax(-1) == tnd[vd]).sum().item())
+        tot_p += int(vp.sum().item())
+        tot_d += int(vd.sum().item())
+        n_batches += 1
+
+    if was_training:
+        model.train()
+    nb = max(1, n_batches)
+    tp = max(1, tot_p)
+    td = max(1, tot_d)
+    ce_cd_m = ce_cd / nb
+    ce_nd_m = ce_nd / nb
+    return {
+        "val_loss": 0.5 * (ce_cd_m + ce_nd_m),
+        "val_ce_c_pure": ce_cp / nb,
+        "val_ce_n_pure": ce_np / nb,
+        "val_ce_c_dual": ce_cd_m,
+        "val_ce_n_dual": ce_nd_m,
+        "val_ctc": ctc_sum / nb,
+        "val_tok_c_pure": ok_cp / tp,
+        "val_tok_n_pure": ok_np / tp,
+        "val_tok_c_dual": ok_cd / td,
+        "val_tok_n_dual": ok_nd / td,
+        "val_n_batches": n_batches,
+    }
 
 
 class FastModelEMA:
@@ -115,14 +194,28 @@ def _trim_batch_tensors(
     return sp, pr, sm, pep, tl
 
 
+def _pad_and_cat_dim1(tensors: List[torch.Tensor], pad_value: Any) -> torch.Tensor:
+    max_len = max(t.shape[1] for t in tensors)
+    padded = []
+    for t in tensors:
+        diff = max_len - t.shape[1]
+        if diff > 0:
+            if t.ndim == 3:
+                t = F.pad(t, (0, 0, 0, diff), value=pad_value)
+            else:
+                t = F.pad(t, (0, diff), value=pad_value)
+        padded.append(t)
+    return torch.cat(padded, dim=0)
+
+
 def _split_intra_step_sorted(
     step_batches: List[Dict[str, torch.Tensor]], micro_bs: int
 ) -> List[Dict[str, torch.Tensor]]:
     """Sort ONLY the current optimizer step's i.i.d. samples by real peak count, then trim each microbatch."""
-    sp = torch.cat([b["spectra"] for b in step_batches], dim=0)
+    sp = _pad_and_cat_dim1([b["spectra"] for b in step_batches], pad_value=0.0)
     pr = torch.cat([b["precursors"] for b in step_batches], dim=0)
-    sm = torch.cat([b["spectra_mask"] for b in step_batches], dim=0)
-    pep = torch.cat([b["peptides"] for b in step_batches], dim=0)
+    sm = _pad_and_cat_dim1([b["spectra_mask"] for b in step_batches], pad_value=True)
+    pep = _pad_and_cat_dim1([b["peptides"] for b in step_batches], pad_value=0)
     tl = torch.cat([b["target_lengths"] for b in step_batches], dim=0)
 
     real_p = (~sm.bool()).sum(dim=1)
@@ -197,7 +290,8 @@ def main() -> None:
     ap.add_argument("--log_interval", type=int, default=100)
     ap.add_argument("--num_workers", type=int, default=6)
     ap.add_argument("--seed", type=int, default=101)
-    ap.add_argument("--precision", choices=["tf32", "bf16"], default="tf32")
+    ap.add_argument("--precision", choices=["tf32", "bf16", "fp16"], default="tf32")
+    ap.add_argument("--encoder_fp32", action="store_true", help="Force spec_encoder._encoder to FP32/TF32 even under --precision fp16/bf16 (default: encoder uses AMP matching InstaNovo-FM)")
     ap.add_argument("--no_nar", action="store_true")
     ap.add_argument("--no_phys_refiner", action="store_true")
     ap.add_argument("--no_coord", action="store_true")
@@ -238,15 +332,25 @@ def main() -> None:
     if args.precision == "tf32":
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
-        use_bf16 = False
+        amp_dtype: Optional[torch.dtype] = None
+        encoder_amp = False
+    elif args.precision == "fp16":
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
+        amp_dtype = torch.float16
+        encoder_amp = not args.encoder_fp32
     else:
-        use_bf16 = True
+        amp_dtype = torch.bfloat16
+        encoder_amp = not args.encoder_fp32
+    use_fp16_scaler = (args.precision == "fp16") and torch.cuda.is_available()
 
     raw_model = SymDualSpecFast(
         residue_set=residue_set,
         fm_ckpt=args.fm_ckpt,
         decoder_mode=args.decoder_mode,
-        use_bf16=use_bf16,
+        use_bf16=(amp_dtype == torch.bfloat16),
+        amp_dtype=amp_dtype,
+        encoder_amp=encoder_amp,
         ctc_lambda=args.ctc_lambda,
         use_nar=(not args.no_nar),
         use_phys_refiner=(not args.no_phys_refiner),
@@ -287,7 +391,7 @@ def main() -> None:
             )
         print(
             f"SymDualSpecFast[{args.decoder_mode}] ready (world_size={world_size}, bs={args.batch_size}x{args.grad_accum}, "
-            f"eff_bs={args.batch_size*args.grad_accum*world_size}, precision={args.precision}, "
+            f"eff_bs={args.batch_size*args.grad_accum*world_size}, precision={args.precision}, enc_amp={encoder_amp}, "
             f"grad_ckpt={not args.no_grad_ckpt}, merge_cn={raw_model.merge_cn_decoder}, "
             f"intra_sort={args.intra_step_sort}, fused={args.fused_adamw}, "
             f"freeze_enc={args.freeze_encoder}, freeze_enc_steps={args.freeze_encoder_steps}): "
@@ -353,9 +457,11 @@ def main() -> None:
     if args.fused_adamw:
         adamw_kwargs["fused"] = True
     optimizer = torch.optim.AdamW(param_groups, **adamw_kwargs)
+    scaler = torch.amp.GradScaler("cuda", enabled=use_fp16_scaler)
     ema = FastModelEMA(raw_model, decay=args.ema_decay)
 
     global_step = 0
+    n_amp_skips = 0
     best_val_loss = float("inf")
     history: List[Dict[str, Any]] = []
     if args.resume_ckpt:
@@ -363,6 +469,8 @@ def main() -> None:
         raw_model.load_state_dict(rckpt["model"], strict=True)
         if "optimizer" in rckpt:
             optimizer.load_state_dict(rckpt["optimizer"])
+        if use_fp16_scaler and "scaler" in rckpt:
+            scaler.load_state_dict(rckpt["scaler"])
         if "ema" in rckpt:
             for k, v in rckpt["ema"].items():
                 if k in ema.shadow:
@@ -458,8 +566,8 @@ def main() -> None:
                 ctx = ddp_model.no_sync() if (is_ddp and not sync_now) else nullcontext()
                 with ctx:
                     amp_ctx = (
-                        torch.amp.autocast("cuda", dtype=torch.bfloat16)
-                        if args.precision == "bf16"
+                        torch.amp.autocast("cuda", dtype=amp_dtype)
+                        if (amp_dtype is not None and device.type == "cuda")
                         else torch.amp.autocast("cuda", enabled=False)
                     )
                     with amp_ctx:
@@ -468,7 +576,7 @@ def main() -> None:
                             sums, st = raw_model.compute_loss_sum(out, target_lengths=tl)
                             lam = raw_model.ctc_lambda
                             loss = (1.0 - lam) * ((sums[0] + sums[1]) / tot_vp + (sums[2] + sums[3]) / tot_vd) + lam * (sums[4] / tot_ctc)
-                            loss.backward()
+                            scaler.scale(loss).backward()
                             stats = {
                                 "cp": st["cp_sum"] / max(1.0, st["n_vp"]),
                                 "np": st["np_sum"] / max(1.0, st["n_vpn"]),
@@ -478,7 +586,7 @@ def main() -> None:
                             }
                         else:
                             loss, stats = raw_model.compute_loss(out, precursors=pr, target_lengths=tl, swap_weight=0.0)
-                            (loss / n_m).backward()
+                            scaler.scale(loss / n_m).backward()
 
                 for ks, vs in stats.items():
                     acc[ks] = acc.get(ks, 0.0) + float(vs)
@@ -493,6 +601,10 @@ def main() -> None:
                 else:
                     pg["lr"] = pg["base_lr"] * lr_mult
 
+            # Canonical InstaNovo-FM / PyTorch AMP: unscale BEFORE diagnostics & global clip(1.0)
+            if use_fp16_scaler:
+                scaler.unscale_(optimizer)
+
             # Only compute split gn_e/gn_d diagnostics on log_interval steps (eliminates ~350 syncs/step!)
             need_log = is_main and ((global_step + 1) % args.log_interval == 0 or (global_step + 1) == target_steps)
             gn_e = gn_d = 0.0
@@ -500,13 +612,30 @@ def main() -> None:
                 gn_e, gn_d = _split_grad_norms_foreach(raw_model)
 
             gn = float(torch.nn.utils.clip_grad_norm_(raw_model.parameters(), 1.0).item())
-            if not math.isfinite(gn):
-                if is_main:
-                    print(f"[WARN] Non-finite grad norm at step={global_step}; skipping update", flush=True)
-                optimizer.zero_grad(set_to_none=True)
-                continue
+            if use_fp16_scaler:
+                scale_before = scaler.get_scale()
+                scaler.step(optimizer)
+                scaler.update()
+                scale_after = scaler.get_scale()
+                did_step = (scale_after >= scale_before) and math.isfinite(gn)
+                if not did_step:
+                    n_amp_skips += 1
+                    if is_main and (n_amp_skips <= 10 or n_amp_skips % 50 == 0):
+                        print(
+                            f"[AMP-SKIP] step={global_step} gn={gn} scale={scale_before:.1f}->{scale_after:.1f} "
+                            f"(total_skips={n_amp_skips})",
+                            flush=True,
+                        )
+                    optimizer.zero_grad(set_to_none=True)
+                    continue
+            else:
+                if not math.isfinite(gn):
+                    if is_main:
+                        print(f"[WARN] Non-finite grad norm at step={global_step}; skipping update", flush=True)
+                    optimizer.zero_grad(set_to_none=True)
+                    continue
+                optimizer.step()
 
-            optimizer.step()
             optimizer.zero_grad(set_to_none=True)
             ema.update(raw_model)
             global_step += 1
@@ -518,15 +647,18 @@ def main() -> None:
                 d_step = max(1, args.log_interval if global_step % args.log_interval == 0 else (global_step % args.log_interval))
                 msg = " ".join(f"{k}={acc[k]/d:.4f}" for k in sorted(acc.keys()))
                 enc_lr_now = next((pg["lr"] for pg in optimizer.param_groups if pg["name"] == "enc_decay"), 0.0)
+                amp_info = f" scale={scaler.get_scale():.0f} skip={n_amp_skips}" if use_fp16_scaler else ""
                 print(
                     f"[{args.decoder_mode}] step={global_step}/{target_steps} ep={epoch} "
                     f"lr={optimizer.param_groups[0]['lr']:.2e} enc_lr={enc_lr_now:.2e} "
-                    f"{msg} gn={gn:.4f} gn_d={gn_d:.4f} gn_e={gn_e:.4f} ({d_step/dt:.2f} steps/s, peak={peak_mib}MiB)",
+                    f"{msg} gn={gn:.4f} gn_d={gn_d:.4f} gn_e={gn_e:.4f}{amp_info} ({d_step/dt:.2f} steps/s, peak={peak_mib}MiB)",
                     flush=True,
                 )
                 if args.smoke_steps == 0:
                     log_d = {f"train/{k}": acc[k] / d for k in acc}
                     log_d.update({"train/gn": gn, "train/gn_d": gn_d, "train/gn_e": gn_e})
+                    if use_fp16_scaler:
+                        log_d.update({"train/amp_scale": scaler.get_scale(), "train/amp_skips": n_amp_skips})
                     wandb.log(log_d, step=global_step)
                 acc = {}
                 n_acc = 0
@@ -537,8 +669,8 @@ def main() -> None:
                     dist.barrier()
                 if is_main:
                     backup = ema.apply_to(raw_model)
-                    val_stats = evaluate_validation(raw_model, val_loader, device, max_batches=args.val_max_batches, use_bf16=use_bf16, eval_mode="val")
-                    alt_stats = evaluate_validation(raw_model, val_loader, device, max_batches=min(args.val_max_batches, 64), use_bf16=use_bf16, eval_mode="alt")
+                    val_stats = evaluate_validation_amp(raw_model, val_loader, device, max_batches=args.val_max_batches, amp_dtype=amp_dtype, eval_mode="val")
+                    alt_stats = evaluate_validation_amp(raw_model, val_loader, device, max_batches=min(args.val_max_batches, 64), amp_dtype=amp_dtype, eval_mode="alt")
                     val_stats["step"] = global_step
                     val_stats["epoch"] = epoch
                     val_stats["enc_trainable"] = int(raw_model.encoder_trainable)
@@ -571,6 +703,8 @@ def main() -> None:
                         "val_stats": val_stats,
                         "args": vars(args),
                     }
+                    if use_fp16_scaler:
+                        raw_ckpt_obj["scaler"] = scaler.state_dict()
                     torch.save(raw_ckpt_obj, save_dir / "model_last.ckpt")
 
                     pk_w = {}

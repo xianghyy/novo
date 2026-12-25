@@ -3,8 +3,10 @@
 Strictly preserves:
   - 100% identical parameter names, shapes, dtypes, and initialization (exact state_dict parity
     with SymDualSpec in sym_dual_spec_v1fix_model.py — drop-in resume & eval compatible).
-  - Exact same FP32/TF32 precision boundaries (NO bf16 autocast inside spec_encoder, phys_refiner,
-    nar_canvas, shared_nar_blocks, meeting, phys_kernel, or CTC loss).
+  - Configurable AMP precision (`amp_dtype=None` for exact TF32/FP32, `torch.float16` for
+    InstaNovo-FM-aligned FP16 + GradScaler with FP32 boundaries on peak_encoder.encode_mass,
+    _extract_peak_physics, pairwise Δm/z basis, phys_kernel, and CTC/CE losses, or
+    `torch.bfloat16` for BF16).
 
 Exact-math optimizations:
   1. Zero-redundancy SharedCoordLayer cross-attention: computes norm_xa_kv + kv_proj ONCE per
@@ -20,7 +22,8 @@ Exact-math optimizations:
 
 from __future__ import annotations
 
-from typing import Dict, Optional, Tuple
+from contextlib import nullcontext
+from typing import Dict, List, Optional, Tuple
 
 import torch
 import torch.nn as nn
@@ -155,6 +158,31 @@ def _fast_coord_layer_forward(
     return tokens
 
 
+def _fast_compute_pw_chunk(
+    refiner: nn.Module,
+    mz_da: torch.Tensor,
+    n2_da: torch.Tensor,
+    n1_da: torch.Tensor,
+    r_k: torch.Tensor,
+) -> torch.Tensor:
+    """Dtype-safe equivalent of PhysSpectrumRefiner._compute_pw_chunk (supports TF32, FP16, BF16)."""
+    with torch.amp.autocast("cuda", enabled=False):
+        mz_f = mz_da.float()
+        n2_f = n2_da.float()
+        n1_f = n1_da.float()
+        r_f = r_k.float()
+        dmz_11 = (mz_f.unsqueeze(2) - mz_f.unsqueeze(1)).unsqueeze(-1)
+        dmz_21 = (n2_f.unsqueeze(2) - n1_f.unsqueeze(1)).unsqueeze(-1)
+        r_ij = torch.sqrt((r_f.unsqueeze(2) * r_f.unsqueeze(1)).clamp(min=0.0)).unsqueeze(-1)
+        feats = torch.cat([refiner.pw_basis_11(dmz_11), refiner.pw_basis_21(dmz_21), r_ij], dim=-1)
+    target_dt = (
+        torch.get_autocast_dtype("cuda")
+        if (feats.is_cuda and torch.is_autocast_enabled("cuda"))
+        else refiner.pw_mlp[0].weight.dtype
+    )
+    return refiner.pw_mlp(feats.to(target_dt))
+
+
 def _fast_phys_refiner_forward(
     refiner: nn.Module,
     x_lcfm: torch.Tensor,
@@ -164,19 +192,22 @@ def _fast_phys_refiner_forward(
     log_r: torch.Tensor,
     use_grad_ckpt: bool,
 ) -> torch.Tensor:
-    """Exact equivalent of PhysSpectrumRefiner.forward with optional checkpoint bypass."""
+    """Exact equivalent of PhysSpectrumRefiner.forward with optional checkpoint bypass and FP16/BF16 safety."""
     B, L, _ = x_lcfm.shape
     Lp = mz_da.shape[1]
     n_pref = L - Lp
-    n1_da = (mz_da - PROTON_MASS).clamp(min=0.0)
-    n2_da = 2.0 * n1_da
-
-    r_feat = refiner.int_basis(r_k.unsqueeze(-1))
-    c2_feat = refiner.chg2_enc(n2_da.unsqueeze(-1))
-    in_cat = torch.cat([r_feat, r_k.unsqueeze(-1), log_r.unsqueeze(-1), c2_feat], dim=-1).to(
-        refiner.in_proj[0].weight.dtype
+    with torch.amp.autocast("cuda", enabled=False):
+        n1_da = (mz_da.float() - PROTON_MASS).clamp(min=0.0)
+        n2_da = 2.0 * n1_da
+        r_feat = refiner.int_basis(r_k.float().unsqueeze(-1))
+        c2_feat = refiner.chg2_enc(n2_da.unsqueeze(-1))
+        in_cat = torch.cat([r_feat, r_k.float().unsqueeze(-1), log_r.float().unsqueeze(-1), c2_feat], dim=-1)
+    in_dt = (
+        torch.get_autocast_dtype("cuda")
+        if (in_cat.is_cuda and torch.is_autocast_enabled("cuda"))
+        else refiner.in_proj[0].weight.dtype
     )
-    delta_peaks = refiner.in_proj(in_cat).masked_fill(x_mask[:, n_pref:].unsqueeze(-1), 0.0)
+    delta_peaks = refiner.in_proj(in_cat.to(in_dt)).masked_fill(x_mask[:, n_pref:].unsqueeze(-1), 0.0)
     if n_pref > 0:
         delta_in = F.pad(delta_peaks, (0, 0, n_pref, 0), value=0.0)
         log_r_full = F.pad(log_r, (n_pref, 0), value=0.0)
@@ -191,10 +222,10 @@ def _fast_phys_refiner_forward(
         e = min(B, s + chunk_sz)
         if use_grad_ckpt and refiner.training and torch.is_grad_enabled():
             out_c = checkpoint(
-                refiner._compute_pw_chunk, mz_da[s:e], n2_da[s:e], n1_da[s:e], r_k[s:e], use_reentrant=False
+                _fast_compute_pw_chunk, refiner, mz_da[s:e], n2_da[s:e], n1_da[s:e], r_k[s:e], use_reentrant=False
             )
         else:
-            out_c = refiner._compute_pw_chunk(mz_da[s:e], n2_da[s:e], n1_da[s:e], r_k[s:e])
+            out_c = _fast_compute_pw_chunk(refiner, mz_da[s:e], n2_da[s:e], n1_da[s:e], r_k[s:e])
         pw_chunks.append(out_c)
     pw_peaks = torch.cat(pw_chunks, dim=0)
     pw_peaks = pw_peaks.view(B, Lp, Lp, refiner.n_layers, refiner.n_head).permute(3, 0, 4, 1, 2)
@@ -203,6 +234,17 @@ def _fast_phys_refiner_forward(
     for li, layer in enumerate(refiner.layers):
         h = layer(h, x_mask, pw_all[li].to(h.dtype), log_r_full)
     return h.masked_fill(x_mask.unsqueeze(-1), 0.0)
+
+
+class _FP32EncodeMassWrapper:
+    """Keep sinusoidal freqs * m/z and sin/cos strictly FP32 inside FP16/BF16 autocast."""
+
+    def __init__(self, orig_encode_mass):
+        self._orig = orig_encode_mass
+
+    def __call__(self, x: torch.Tensor) -> torch.Tensor:
+        with torch.amp.autocast("cuda", enabled=False):
+            return self._orig(x.float())
 
 
 class SymDualSpecFast(SymDualSpec):
@@ -225,6 +267,8 @@ class SymDualSpecFast(SymDualSpec):
         max_charge: int = 10,
         max_nar_len: int = MAX_NAR_LEN,
         use_bf16: bool = True,
+        amp_dtype: Optional[torch.dtype] = None,
+        encoder_amp: bool = False,
         ctc_lambda: float = 0.1,
         use_nar: bool = True,
         use_phys_refiner: bool = True,
@@ -233,6 +277,8 @@ class SymDualSpecFast(SymDualSpec):
         use_grad_ckpt: bool = True,
         merge_cn_decoder: bool = True,
     ) -> None:
+        if amp_dtype is None and use_bf16:
+            amp_dtype = torch.bfloat16
         super().__init__(
             residue_set=residue_set,
             fm_ckpt=fm_ckpt,
@@ -248,15 +294,46 @@ class SymDualSpecFast(SymDualSpec):
             min_mz=min_mz,
             max_charge=max_charge,
             max_nar_len=max_nar_len,
-            use_bf16=use_bf16,
+            use_bf16=(amp_dtype == torch.bfloat16),
             ctc_lambda=ctc_lambda,
             use_nar=use_nar,
             use_phys_refiner=use_phys_refiner,
             use_coord=use_coord,
             use_phys_kernel=use_phys_kernel,
         )
+        self.amp_dtype: Optional[torch.dtype] = amp_dtype
+        self.encoder_amp = bool(encoder_amp) and (amp_dtype is not None)
         self.use_grad_ckpt = bool(use_grad_ckpt)
         self.merge_cn_decoder = bool(merge_cn_decoder) and (decoder_mode == "shared")
+
+        # Always keep peak_encoder sinusoidal freqs * m/z and sin/cos in FP32
+        # (orig freqs absmax=6283.1851 overflows/quantizes in FP16!). Zero state_dict impact.
+        if hasattr(self.spec_encoder, "peak_encoder") and hasattr(self.spec_encoder.peak_encoder, "encode_mass"):
+            self.spec_encoder.peak_encoder.encode_mass = _FP32EncodeMassWrapper(
+                self.spec_encoder.peak_encoder.encode_mass
+            )
+
+    def _amp_ctx(self, is_cuda: bool):
+        if self.amp_dtype is not None and is_cuda:
+            return torch.amp.autocast("cuda", dtype=self.amp_dtype)
+        return nullcontext()
+
+    def attach_n_complement(self, x_mem: torch.Tensor, comp_1p_da: torch.Tensor, comp_2p_da: torch.Tensor) -> torch.Tensor:
+        n_peaks = comp_1p_da.shape[1]
+        n_prefix = x_mem.shape[1] - n_peaks
+        with torch.amp.autocast("cuda", enabled=False):
+            f1 = self.comp_mass_enc(comp_1p_da.float())
+            f2 = self.comp_mass_enc(comp_2p_da.float())
+        proj_dt = (
+            torch.get_autocast_dtype("cuda")
+            if (f1.is_cuda and torch.is_autocast_enabled("cuda"))
+            else self.comp_mass_proj.weight.dtype
+        )
+        comp_feats = self.comp_mass_proj(f1.to(proj_dt)) + self.comp_2p_proj(f2.to(proj_dt))
+        if n_prefix > 0:
+            pad_pref = torch.zeros((x_mem.shape[0], n_prefix, x_mem.shape[2]), dtype=comp_feats.dtype, device=x_mem.device)
+            comp_feats = torch.cat([pad_pref, comp_feats], dim=1)
+        return x_mem + comp_feats.to(x_mem.dtype)
 
     def reverse_sequences(self, peptides: torch.Tensor, target_lengths: torch.Tensor) -> torch.Tensor:
         """GPU-vectorized sequence reversal (0 host syncs)."""
@@ -271,12 +348,17 @@ class SymDualSpecFast(SymDualSpec):
         self, spectra: torch.Tensor, precursors: torch.Tensor, spectra_mask: Optional[torch.Tensor] = None
     ) -> Dict[str, torch.Tensor]:
         mz_da, r_k, log_r, pad_mask = self._extract_peak_physics(spectra, spectra_mask)
+        enc_ctx = (
+            torch.amp.autocast("cuda", dtype=self.amp_dtype)
+            if (self.encoder_amp and spectra.is_cuda and self.amp_dtype is not None)
+            else torch.amp.autocast("cuda", enabled=False)
+        )
         if self.encoder_trainable and self.training and torch.is_grad_enabled():
-            with torch.amp.autocast("cuda", enabled=False):
+            with enc_ctx:
                 x_lcfm, x_mask = self.spec_encoder._encoder(spectra.float(), precursors.float(), spectra_mask)
         else:
             self.spec_encoder.eval()
-            with torch.no_grad(), torch.amp.autocast("cuda", enabled=False):
+            with torch.no_grad(), enc_ctx:
                 x_lcfm, x_mask = self.spec_encoder._encoder(spectra.float(), precursors.float(), spectra_mask)
 
         if self.use_phys_refiner:
@@ -357,10 +439,14 @@ class SymDualSpecFast(SymDualSpec):
         prefix_m = torch.cumsum(step_m, dim=1)
         target_m = (p[:, 0:1].float() - H2O_MASS).clamp(min=0.0)
         residual_m = (target_m - prefix_m).clamp(min=0.0)
-        mass_feats = torch.cat([mass_enc(prefix_m.unsqueeze(-1)), mass_enc(residual_m.unsqueeze(-1))], dim=-1).to(
-            mass_proj.weight.dtype
+        with torch.amp.autocast("cuda", enabled=False):
+            mass_feats = torch.cat([mass_enc(prefix_m.float().unsqueeze(-1)), mass_enc(residual_m.float().unsqueeze(-1))], dim=-1)
+        mp_dt = (
+            torch.get_autocast_dtype("cuda")
+            if (mass_feats.is_cuda and torch.is_autocast_enabled("cuda"))
+            else mass_proj.weight.dtype
         )
-        y_emb = y_emb + mass_proj(mass_feats).to(y_emb.dtype)
+        y_emb = y_emb + mass_proj(mass_feats.to(mp_dt)).to(y_emb.dtype)
         y_emb = self.aa_pos_embed(y_emb)
         return y_emb, y_mask, x_full, x_mask_full
 
@@ -426,7 +512,14 @@ class SymDualSpecFast(SymDualSpec):
             K_nar = h_nar_in.shape[1]
             Dc = m.proj_c.out_features
 
-            e_rem = m.rem_proj(m.rem_mass_enc(delta_m.unsqueeze(-1)).to(m.rem_proj[0].weight.dtype)).to(h_c.dtype)
+            with torch.amp.autocast("cuda", enabled=False):
+                rm_feat = m.rem_mass_enc(delta_m.float().unsqueeze(-1))
+            rm_dt = (
+                torch.get_autocast_dtype("cuda")
+                if (rm_feat.is_cuda and torch.is_autocast_enabled("cuda"))
+                else m.rem_proj[0].weight.dtype
+            )
+            e_rem = m.rem_proj(rm_feat.to(rm_dt)).to(h_c.dtype)
             c_tok = m.proj_c(h_c).reshape(N, 1, Dc) + m.role_emb.weight[0].view(1, 1, Dc).to(h_c.dtype)
             n_tok = m.proj_n(h_n).reshape(N, 1, Dc) + m.role_emb.weight[1].view(1, 1, Dc).to(h_c.dtype)
             m_tok = e_rem.reshape(N, 1, Dc) + m.role_emb.weight[2].view(1, 1, Dc).to(h_c.dtype)
@@ -457,9 +550,17 @@ class SymDualSpecFast(SymDualSpec):
             logits_c, logits_n = self.c_head(h_c), self.n_head(h_n)
 
         if self.use_phys_kernel and self.phys_kernel is not None:
-            logits_c, logits_n = self.phys_kernel(
-                logits_c, logits_n, mass_c, mass_n, precursors[:, 0], mem["mz_da"], mem["r_k"], mem["pad_mask"]
-            )
+            with torch.amp.autocast("cuda", enabled=False):
+                logits_c, logits_n = self.phys_kernel(
+                    logits_c.float(),
+                    logits_n.float(),
+                    mass_c.float(),
+                    mass_n.float(),
+                    precursors[:, 0].float(),
+                    mem["mz_da"].float(),
+                    mem["r_k"].float(),
+                    mem["pad_mask"],
+                )
         return logits_c, logits_n
 
     def forward_train(
@@ -532,50 +633,157 @@ class SymDualSpecFast(SymDualSpec):
             "targets_n_dual": sched["target_n"],
         }
 
+    def compute_loss(
+        self,
+        out: Dict[str, torch.Tensor],
+        precursors: Optional[torch.Tensor] = None,
+        target_lengths: Optional[torch.Tensor] = None,
+        swap_weight: float = 0.0,
+    ) -> Tuple[torch.Tensor, Dict[str, float]]:
+        with torch.amp.autocast("cuda", enabled=False):
+            return super().compute_loss(out, precursors=precursors, target_lengths=target_lengths, swap_weight=swap_weight)
+
     def compute_loss_sum(
         self,
         out: Dict[str, torch.Tensor],
         target_lengths: Optional[torch.Tensor] = None,
     ) -> Tuple[torch.Tensor, Dict[str, float]]:
-        """Token-summed loss components for exact unbiased intra-step sorted grad accumulation."""
-        tl = target_lengths if target_lengths is not None else out["target_lengths"]
-        peptides_fwd = out["peptides_fwd"]
+        """Token-summed loss components in strict FP32 for exact unbiased intra-step sorted grad accumulation."""
+        with torch.amp.autocast("cuda", enabled=False):
+            tl = target_lengths if target_lengths is not None else out["target_lengths"]
+            peptides_fwd = out["peptides_fwd"]
 
-        valid_ctc = (tl > 0) & (tl <= self.max_nar_len)
-        n_ctc = int(valid_ctc.sum().item())
-        if (not self.use_nar) or (out["nar_ctc_logits"] is None) or n_ctc == 0:
-            ctc_sum = torch.zeros((), dtype=torch.float32, device=peptides_fwd.device)
-        else:
-            lp = F.log_softmax(out["nar_ctc_logits"][valid_ctc].float(), dim=-1).transpose(0, 1)
-            in_lens = torch.full((lp.shape[1],), lp.shape[0], dtype=torch.long, device=lp.device)
-            t_lens = tl[valid_ctc].long()
-            tgts = peptides_fwd[valid_ctc, : int(t_lens.max().item())].long()
-            ctc_sum = F.ctc_loss(lp, tgts, in_lens, t_lens, blank=0, reduction="sum", zero_infinity=True)
+            valid_ctc = (tl > 0) & (tl <= self.max_nar_len)
+            n_ctc = int(valid_ctc.sum().item())
+            if (not self.use_nar) or (out["nar_ctc_logits"] is None) or n_ctc == 0:
+                ctc_sum = torch.zeros((), dtype=torch.float32, device=peptides_fwd.device)
+            else:
+                lp = F.log_softmax(out["nar_ctc_logits"][valid_ctc].float(), dim=-1).transpose(0, 1)
+                in_lens = torch.full((lp.shape[1],), lp.shape[0], dtype=torch.long, device=lp.device)
+                t_lens = tl[valid_ctc].long()
+                tgts = peptides_fwd[valid_ctc, : int(t_lens.max().item())].long()
+                # Match F.ctc_loss(reduction="mean") exactly: divide each sample loss by its target length before summing
+                ctc_per = F.ctc_loss(lp, tgts, in_lens, t_lens, blank=0, reduction="none", zero_infinity=True)
+                ctc_sum = (ctc_per / t_lens.float().clamp(min=1.0)).sum()
 
-        lcp, tcp = out["logits_c_pure"].float(), out["targets_c_pure"]
-        lnp, tnp = out["logits_n_pure"].float(), out["targets_n_pure"]
-        lcd, tcd = out["logits_c_dual"].float(), out["targets_c_dual"]
-        lnd, tnd = out["logits_n_dual"].float(), out["targets_n_dual"]
+            lcp, tcp = out["logits_c_pure"].float(), out["targets_c_pure"]
+            lnp, tnp = out["logits_n_pure"].float(), out["targets_n_pure"]
+            lcd, tcd = out["logits_c_dual"].float(), out["targets_c_dual"]
+            lnd, tnd = out["logits_n_dual"].float(), out["targets_n_dual"]
 
-        vp = tcp != 0
-        vpn = tnp != 0
-        vd = tcd != 0
-        ce_cp_sum = F.cross_entropy(lcp[vp], tcp[vp], reduction="sum")
-        ce_np_sum = F.cross_entropy(lnp[vpn], tnp[vpn], reduction="sum")
-        ce_cd_sum = F.cross_entropy(lcd[vd], tcd[vd], reduction="sum")
-        ce_nd_sum = F.cross_entropy(lnd[vd], tnd[vd], reduction="sum")
-        stats = {
-            "cp_sum": float(ce_cp_sum.detach().item()),
-            "np_sum": float(ce_np_sum.detach().item()),
-            "cd_sum": float(ce_cd_sum.detach().item()),
-            "nd_sum": float(ce_nd_sum.detach().item()),
-            "ctc_sum": float(ctc_sum.detach().item()),
-            "n_vp": float(vp.sum().item()),
-            "n_vpn": float(vpn.sum().item()),
-            "n_vd": float(vd.sum().item()),
-            "n_ctc": float(n_ctc),
-        }
-        return (
-            torch.stack([ce_cp_sum, ce_np_sum, ce_cd_sum, ce_nd_sum, ctc_sum]),
-            stats,
-        )
+            vp = tcp != 0
+            vpn = tnp != 0
+            vd = tcd != 0
+            ce_cp_sum = F.cross_entropy(lcp[vp], tcp[vp], reduction="sum")
+            ce_np_sum = F.cross_entropy(lnp[vpn], tnp[vpn], reduction="sum")
+            ce_cd_sum = F.cross_entropy(lcd[vd], tcd[vd], reduction="sum")
+            ce_nd_sum = F.cross_entropy(lnd[vd], tnd[vd], reduction="sum")
+            stats = {
+                "cp_sum": float(ce_cp_sum.detach().item()),
+                "np_sum": float(ce_np_sum.detach().item()),
+                "cd_sum": float(ce_cd_sum.detach().item()),
+                "nd_sum": float(ce_nd_sum.detach().item()),
+                "ctc_sum": float(ctc_sum.detach().item()),
+                "n_vp": float(vp.sum().item()),
+                "n_vpn": float(vpn.sum().item()),
+                "n_vd": float(vd.sum().item()),
+                "n_ctc": float(n_ctc),
+            }
+            return (
+                torch.stack([ce_cp_sum, ce_np_sum, ce_cd_sum, ce_nd_sum, ctc_sum]),
+                stats,
+            )
+
+    @torch.no_grad()
+    def init_dual(
+        self, spectra: torch.Tensor, precursors: torch.Tensor, spectra_mask: Optional[torch.Tensor] = None
+    ) -> Tuple[Dict[str, torch.Tensor], torch.Tensor, torch.Tensor]:
+        with self._amp_ctx(spectra.is_cuda):
+            mem = self.encode_memories(spectra, precursors, spectra_mask)
+            h_c0 = self.forward_stream_states("c", mem["x_c_mem"], mem["x_mask"], mem["h_nar"], mem["nar_mask"], None, precursors, add_bos=False)[:, -1:, :]
+            h_n0 = self.forward_stream_states("n", mem["x_n_mem"], mem["x_mask"], mem["h_nar"], mem["nar_mask"], None, precursors, add_bos=False)[:, -1:, :]
+            dm0 = (precursors[:, 0:1].float() - H2O_MASS).clamp(min=0.0)
+            z0 = torch.zeros_like(dm0)
+            lc, ln = self._run_meeting_fast(h_c0, h_n0, dm0, z0, z0, precursors, mem)
+        return mem, torch.log_softmax(lc[:, 0, :].float(), dim=-1), torch.log_softmax(ln[:, 0, :].float(), dim=-1)
+
+    @torch.no_grad()
+    def score_dual_step(
+        self,
+        y_c: Optional[torch.Tensor],
+        len_c: torch.Tensor,
+        y_n: Optional[torch.Tensor],
+        len_n: torch.Tensor,
+        delta_m: torch.Tensor,
+        precursors: torch.Tensor,
+        mem: Dict[str, torch.Tensor],
+        mass_c: Optional[torch.Tensor] = None,
+        mass_n: Optional[torch.Tensor] = None,
+    ) -> Tuple[torch.Tensor, torch.Tensor]:
+        B = mem["x_c_mem"].shape[0]
+        b_idx = torch.arange(B, device=mem["x_c_mem"].device)
+        if mass_c is None:
+            mass_c = torch.zeros((B,), dtype=torch.float32, device=mem["x_c_mem"].device)
+        if mass_n is None:
+            mass_n = torch.zeros((B,), dtype=torch.float32, device=mem["x_c_mem"].device)
+        with self._amp_ctx(mem["x_c_mem"].is_cuda):
+            h_c_all = self.forward_stream_states(
+                "c", mem["x_c_mem"], mem["x_mask"], mem["h_nar"], mem["nar_mask"], y_c, precursors, add_bos=(y_c is not None)
+            )
+            h_n_all = self.forward_stream_states(
+                "n", mem["x_n_mem"], mem["x_mask"], mem["h_nar"], mem["nar_mask"], y_n, precursors, add_bos=(y_n is not None)
+            )
+            h_c_cur = h_c_all[b_idx, len_c].unsqueeze(1)
+            h_n_cur = h_n_all[b_idx, len_n].unsqueeze(1)
+            lc, ln = self._run_meeting_fast(
+                h_c_cur, h_n_cur, delta_m.float().unsqueeze(1), mass_c.float().unsqueeze(1), mass_n.float().unsqueeze(1), precursors, mem
+            )
+        return torch.log_softmax(lc[:, 0, :].float(), dim=-1), torch.log_softmax(ln[:, 0, :].float(), dim=-1)
+
+    @torch.no_grad()
+    def score_pure_directions(
+        self, seqs_str: List[str], precursors: torch.Tensor, mem: Dict[str, torch.Tensor]
+    ) -> Tuple[List[float], List[float]]:
+        B = len(seqs_str)
+        device = mem["x_c_mem"].device
+        encoded = [self.residue_set.encode(self.residue_set.tokenize(s)) if s else [self.eos_idx] for s in seqs_str]
+        L_max = max(len(x) for x in encoded)
+        pep_fwd = torch.zeros((B, L_max), dtype=torch.long, device=device)
+        lens = torch.zeros((B,), dtype=torch.long, device=device)
+        for i, e in enumerate(encoded):
+            pep_fwd[i, : len(e)] = torch.tensor(e, device=device)
+            lens[i] = len(e)
+        pep_rev = self.reverse_sequences(pep_fwd, lens)
+
+        with self._amp_ctx(device.type == "cuda"):
+            h_c = self.forward_stream_states(
+                "c", mem["x_c_mem"], mem["x_mask"], mem["h_nar"], mem["nar_mask"], pep_rev, precursors, add_bos=True
+            )
+            h_n = self.forward_stream_states(
+                "n", mem["x_n_mem"], mem["x_mask"], mem["h_nar"], mem["nar_mask"], pep_fwd, precursors, add_bos=True
+            )
+            lc = self.c_head(h_c)
+            ln = self.n_head(h_n)
+            if self.use_phys_kernel and self.phys_kernel is not None:
+                with torch.amp.autocast("cuda", enabled=False):
+                    mc_seq = F.pad(torch.cumsum(self.res_masses[pep_rev].float(), dim=1), (1, 0), value=0.0)[:, : h_c.shape[1]]
+                    mn_seq = F.pad(torch.cumsum(self.res_masses[pep_fwd].float(), dim=1), (1, 0), value=0.0)[:, : h_n.shape[1]]
+                    lc, ln = self.phys_kernel(
+                        lc.float(), ln.float(), mc_seq, mn_seq, precursors[:, 0].float(), mem["mz_da"].float(), mem["r_k"].float(), mem["pad_mask"]
+                    )
+            lp_c = torch.log_softmax(lc.float(), dim=-1)
+            lp_n = torch.log_softmax(ln.float(), dim=-1)
+
+        eos_col = torch.zeros((B, 1), dtype=pep_fwd.dtype, device=device)
+        tc = torch.cat([pep_rev, eos_col], dim=1)
+        tn = torch.cat([pep_fwd, eos_col], dim=1)
+        pos = torch.arange(tc.shape[1], device=device).unsqueeze(0)
+        pos_eos = lens.unsqueeze(1).clamp(min=0, max=tc.shape[1] - 1)
+        eos_val = torch.full_like(pos_eos, self.eos_idx, dtype=pep_fwd.dtype)
+        tc.scatter_(1, pos_eos, eos_val)
+        tn.scatter_(1, pos_eos, eos_val)
+        mc = (tc != 0) & (tc != self.eos_idx) & (pos < lens.unsqueeze(1))
+        mn = (tn != 0) & (tn != self.eos_idx) & (pos < lens.unsqueeze(1))
+        sc = (torch.gather(lp_c, -1, tc.unsqueeze(-1)).squeeze(-1) * mc).sum(dim=1).cpu().tolist()
+        sn = (torch.gather(lp_n, -1, tn.unsqueeze(-1)).squeeze(-1) * mn).sum(dim=1).cpu().tolist()
+        return [float(x) if s else -1e9 for x, s in zip(sc, seqs_str)], [float(x) if s else -1e9 for x, s in zip(sn, seqs_str)]
