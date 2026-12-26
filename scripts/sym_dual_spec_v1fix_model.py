@@ -733,7 +733,7 @@ class SymDualSpec(nn.Module):
 
         sub_b = torch.cat([b_t, b_t], dim=0)
         sub_prec = precursors[sub_b]
-        sub_mem = {k_m: v_m[sub_b] for k_m, v_m in mem.items()}
+        sub_mem = {k_m: (v_m[sub_b] if v_m is not None else None) for k_m, v_m in mem.items()}
 
         h_n_all = self.forward_stream_states(
             "n", sub_mem["x_n_mem"], sub_mem["x_mask"], sub_mem["h_nar"], sub_mem["nar_mask"], y_pair, sub_prec, add_bos=True

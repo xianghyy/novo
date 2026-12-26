@@ -76,7 +76,7 @@ class DualStreamKnapsackBeamSearchDecoder:
         span_indices = torch.arange(max_span, device=remaining_mass.device).view(1, 1, -1)
         mass_indices = (lower_bound.unsqueeze(-1) + span_indices).clamp(0, self.chart.shape[0] - 1)
         span_lengths = (upper_bound - lower_bound + 1).unsqueeze(-1)
-        span_mask = (span_indices - lower_bound.unsqueeze(-1)) < span_lengths
+        span_mask = span_indices < span_lengths
         chart_vals = self.chart[mass_indices, torch.arange(vocab_size, device=remaining_mass.device).view(1, -1, 1)]
         return (chart_vals & span_mask).any(dim=-1)
 

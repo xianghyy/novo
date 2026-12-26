@@ -249,7 +249,7 @@ def _compute_step_token_counts(
         tot_vp += float((tl + 1).sum().item())
         L_max = int(m["peptides"].shape[1])
         T_eff = min(L_max + 1, 16)
-        tot_vd += float(torch.minimum(tl + 1, torch.full_like(tl, T_eff)).sum().item())
+        tot_vd += float((tl > 0).sum().item() * T_eff)
         tot_ctc += float(((tl > 0) & (tl <= max_nar_len)).sum().item())
     return max(1.0, tot_vp), max(1.0, tot_vd), max(1.0, tot_ctc)
 
