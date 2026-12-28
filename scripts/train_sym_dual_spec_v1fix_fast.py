@@ -469,6 +469,13 @@ def main() -> None:
         raw_model.load_state_dict(rckpt["model"], strict=True)
         if "optimizer" in rckpt:
             optimizer.load_state_dict(rckpt["optimizer"])
+            if args.fused_adamw and device.type == "cuda":
+                for pg in optimizer.param_groups:
+                    pg["fused"] = True
+                    pg["foreach"] = None
+                for st in optimizer.state.values():
+                    if "step" in st and torch.is_tensor(st["step"]) and st["step"].device != device:
+                        st["step"] = st["step"].to(device)
         if use_fp16_scaler and "scaler" in rckpt:
             scaler.load_state_dict(rckpt["scaler"])
         if "ema" in rckpt:
