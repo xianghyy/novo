@@ -1,0 +1,5 @@
+[12/31/26 01:21:29] INFO     Flash attention is currently set to True.
+[12/31/26 01:21:30] INFO     DownstreamDeNovoDataProcessor initialized: n_peaks=200, search_data=disabled
+Seed 6928. Internal CTC tag length 3. Exact IL-normalized comparison, one tag per draft. 0.02 Da flank tolerance.
+bacillus_subtilis {'n': 192, 'exact': 54, 'miss': 138, 'any_proposed': 137, 'any_present': 79, 'any_n': 23, 'any_c': 44, 'any_either': 64, 'any_both': 3, 'any_nearest': 62, 'conf90_proposed': 51, 'conf90_present': 47, 'conf90_n': 16, 'conf90_c': 30, 'conf90_either': 44, 'conf90_both': 2, 'conf90_nearest': 42}
+val {'n': 192, 'exact': 143, 'miss': 49, 'any_proposed': 49, 'any_present': 48, 'any_n': 13, 'any_c': 22, 'any_either': 35, 'any_both': 0, 'any_nearest': 31, 'conf90_proposed': 43, 'conf90_present': 43, 'conf90_n': 11, 'conf90_c': 21, 'conf90_either': 32, 'conf90_both': 0, 'conf90_nearest': 28}

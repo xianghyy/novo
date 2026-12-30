@@ -1,0 +1,4 @@
+[12/31/26 01:24:29] INFO     Flash attention is currently set to True.
+[12/31/26 01:24:30] INFO     DownstreamDeNovoDataProcessor initialized: n_peaks=200, search_data=disabled
+bacillus_subtilis {'n': 192, 'AR_top1': 115, 'tag': 102, 'tag_correct': 98, 'tag_AR_wrong': 25, 'tag_disagrees': 1, 'tag_true_AR_wrong': 0, 'AR_right_tag_absent': 0, 'alternative': 1, 'alternative_win': 0, 'alternative_loss': 0}
+hcfm20k {'n': 192, 'AR_top1': 164, 'tag': 188, 'tag_correct': 188, 'tag_AR_wrong': 24, 'tag_disagrees': 1, 'tag_true_AR_wrong': 1, 'AR_right_tag_absent': 0}

@@ -1,0 +1,22 @@
+unique wins ofm/dual 251 97 lp differences 1 of 7577 unique peptide groups 1179
+dual plain [5834, 97, 251, 133]
+dual mass [5857, 121, 252, 133]
+dual zero [5872, 135, 251, 133]
+cn3 plain [5973, 24, 39, 52]
+cn3 mass [5973, 24, 39, 52]
+cn3 zero [5973, 24, 39, 52]
+ofm plain [5988, 0, 0, 22]
+ofm mass [5988, 0, 0, 22]
+ofm zero [5988, 0, 0, 22]
+ofm_cn3 plain [5986, 0, 2, 22]
+ofm_cn3 mass [5996, 10, 2, 22]
+ofm_cn3 zero [5994, 8, 2, 22]
+ofm_dual plain [6023, 53, 18, 13]
+ofm_dual mass [6059, 86, 15, 13]
+ofm_dual zero [6069, 98, 17, 13]
+both_dual plain [6023, 53, 18, 13]
+both_dual mass [6064, 90, 14, 13]
+both_dual zero [6071, 100, 17, 13]
+peptide groups wins losses plain 40 14
+peptide groups wins losses mass 61 8
+peptide groups wins losses zero 73 12

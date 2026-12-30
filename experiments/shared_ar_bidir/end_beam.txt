@@ -1,0 +1,35 @@
+[12/31/26 01:15:03] INFO     Flash attention is currently set to True.
+[12/31/26 01:15:04] INFO     DownstreamDeNovoDataProcessor initialized: n_peaks=200, search_data=disabled
+Namespace(n=96, bs=24, seed=8311, sets=['val', 'bacillus_subtilis'])
+Reference max logp difference 7.6293945e-06
+Rerank max abs difference 1.9073486328125e-06
+val 24 elapsed 43.41
+DATA val n 24 metrics: native,rerank,oracle,empty,exact_oracle,halfway_exact,num_final; wins/losses per metric vs best; states
+best [18, 19, 20, 2, 20, 22, 95] [0, 0, 0, 0, 0, 0, 0] [0, 0, 0, 0, 0, 0, 0] 1546
+reserve [19, 19, 19, 3, 19, 22, 25] [1, 0, 0, 1, 0, 0, 0] [0, 0, 1, 0, 1, 0, 21] 1519
+support [18, 19, 20, 2, 20, 22, 96] [0, 0, 0, 0, 0, 0, 4] [0, 0, 0, 0, 0, 0, 2] 1541
+anchors [19, 19, 19, 1, 19, 22, 42] [1, 0, 0, 0, 0, 0, 2] [0, 0, 1, 1, 1, 0, 19] 1525
+val 48 elapsed 63.74
+val 72 elapsed 84.82
+val 96 elapsed 102.96
+DATA val n 96 metrics: native,rerank,oracle,empty,exact_oracle,halfway_exact,num_final; wins/losses per metric vs best; states
+best [78, 80, 81, 4, 81, 90, 399] [0, 0, 0, 0, 0, 0, 0] [0, 0, 0, 0, 0, 0, 0] 6325
+reserve [79, 79, 79, 4, 79, 90, 116] [1, 0, 0, 1, 0, 1, 2] [0, 1, 2, 1, 2, 1, 85] 6175
+support [78, 80, 81, 4, 81, 90, 404] [0, 0, 0, 0, 0, 0, 14] [0, 0, 0, 0, 0, 0, 6] 6321
+anchors [79, 80, 80, 2, 80, 90, 185] [1, 0, 0, 0, 0, 1, 6] [0, 0, 1, 2, 1, 1, 79] 6211
+Reference max logp difference 7.6293945e-06
+Rerank max abs difference 1.430511474609375e-06
+bacillus_subtilis 24 elapsed 125.96
+DATA bacillus_subtilis n 24 metrics: native,rerank,oracle,empty,exact_oracle,halfway_exact,num_final; wins/losses per metric vs best; states
+best [16, 17, 17, 0, 16, 17, 102] [0, 0, 0, 0, 0, 0, 0] [0, 0, 0, 0, 0, 0, 0] 1610
+reserve [15, 15, 15, 2, 14, 16, 44] [0, 0, 0, 2, 0, 0, 0] [1, 2, 2, 0, 2, 1, 21] 1579
+support [16, 17, 17, 0, 16, 17, 98] [0, 0, 0, 0, 0, 0, 0] [0, 0, 0, 0, 0, 0, 4] 1611
+anchors [15, 15, 15, 0, 14, 18, 79] [0, 0, 0, 0, 0, 1, 1] [1, 2, 2, 0, 2, 0, 14] 1611
+bacillus_subtilis 48 elapsed 147.87
+bacillus_subtilis 72 elapsed 164.29
+bacillus_subtilis 96 elapsed 183.94
+DATA bacillus_subtilis n 96 metrics: native,rerank,oracle,empty,exact_oracle,halfway_exact,num_final; wins/losses per metric vs best; states
+best [56, 59, 65, 5, 64, 76, 373] [0, 0, 0, 0, 0, 0, 0] [0, 0, 0, 0, 0, 0, 0] 7068
+reserve [54, 55, 57, 9, 55, 74, 141] [0, 0, 0, 5, 0, 2, 2] [2, 4, 8, 1, 9, 4, 81] 6929
+support [56, 59, 65, 5, 64, 76, 366] [0, 0, 0, 0, 0, 0, 4] [0, 0, 0, 0, 0, 0, 11] 7063
+anchors [56, 59, 63, 0, 62, 78, 281] [2, 2, 3, 0, 3, 4, 13] [2, 2, 5, 5, 5, 2, 58] 7025

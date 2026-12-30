@@ -1,0 +1,23 @@
+[12/31/26 01:19:43] INFO     Flash attention is currently set to True.
+                    INFO     DownstreamDeNovoDataProcessor initialized: n_peaks=200, search_data=disabled
+Namespace(n=96, bs=24, seed=8311, sets=['bacillus_subtilis', 'val'])
+Reference max logp difference 7.6293945e-06
+bacillus_subtilis 24 elapsed 23.99
+bacillus_subtilis 48 elapsed 50.03
+bacillus_subtilis 72 elapsed 72.04
+bacillus_subtilis 96 elapsed 98.19
+DATA bacillus_subtilis 96 {'plain': 8488, 'plain_endorsed': 0, 'live': 8473, 'live_endorsed': 2476, 'live_changed': 95} affected spectra (beam,finals) [48, 29]
+metrics: rerank, oracle, empty, 10ppm_soft_rerank, n_final; wins/losses per metric vs plain
+union [60, 67, 0, 60, 389] [0, 0, 0, 0, 0] [0, 0, 0, 0, 51]
+plain [60, 67, 0, 60, 456] [0, 0, 0, 0, 0] [0, 0, 0, 0, 0]
+live [60, 68, 0, 60, 451] [0, 1, 0, 0, 0] [0, 0, 0, 0, 4]
+Reference max logp difference 7.6293945e-06
+val 24 elapsed 129.37
+val 48 elapsed 150.68
+val 72 elapsed 170.69
+val 96 elapsed 189.62
+DATA val 96 {'plain': 7602, 'plain_endorsed': 0, 'live': 7592, 'live_endorsed': 2953, 'live_changed': 126} affected spectra (beam,finals) [66, 32]
+metrics: rerank, oracle, empty, 10ppm_soft_rerank, n_final; wins/losses per metric vs plain
+union [80, 81, 3, 80, 370] [0, 0, 0, 0, 0] [0, 0, 0, 0, 60]
+plain [80, 81, 3, 80, 450] [0, 0, 0, 0, 0] [0, 0, 0, 0, 0]
+live [80, 81, 3, 80, 449] [0, 0, 0, 0, 1] [0, 0, 0, 0, 2]
