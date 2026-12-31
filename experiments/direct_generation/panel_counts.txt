@@ -1,0 +1,16 @@
+read 115 files 28507368 spectra 1037140 backbones
+read 5 files 2347527 spectra 403261 backbones
+read 1 files 90000 spectra 15048 backbones
+read 4 files 433721 spectra 88294 backbones
+banned 1366411
+apis_mellifera 256 mean length 16.27 filtered among visited {'overlap': 23}
+bacillus_subtilis 256 mean length 15.54 filtered among visited {'overlap': 22, 'vocab_length': 1}
+candidatus_endoloripes 256 mean length 18.09 filtered among visited {'vocab_length': 4, 'overlap': 50}
+h_sapiens 220 mean length 19.12 filtered among visited {'overlap': 44281, 'vocab_length': 103}
+methanosarcina_mazei 256 mean length 14.18 filtered among visited {'overlap': 43}
+mus_musculus 256 mean length 15.37 filtered among visited {'overlap': 654}
+saccharomyces_cerevisiae 256 mean length 16.45 filtered among visited {'overlap': 57, 'vocab_length': 4}
+solanum_lycopersicum 256 mean length 14.58 filtered among visited {'overlap': 11}
+vigna_mungo 256 mean length 14.7 filtered among visited {'overlap': 19, 'vocab_length': 1}
+HC 512 mean length 13.9 filtered among visited {'overlap': 1830, 'missing_input': 63}
+n 2492 duplicates 0 supervised overlap 0 nonpositive inputs 0 finite spectra True

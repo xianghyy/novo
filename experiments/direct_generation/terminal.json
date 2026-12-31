@@ -1,0 +1,390 @@
+{
+  "HCFM": {
+    "best": {
+      "aa": 74.933,
+      "correct": 387,
+      "empty": 42,
+      "exact": 377,
+      "pep": 75.586
+    },
+    "best vs c2term": {
+      "ci95": [
+        0.391,
+        3.32
+      ],
+      "gain": 12,
+      "loss": 3,
+      "p": 0.035156,
+      "pp": 1.758
+    },
+    "c2": {
+      "aa": 76.802,
+      "correct": 377,
+      "empty": 21,
+      "exact": 368,
+      "pep": 73.633
+    },
+    "c2term": {
+      "aa": 78.024,
+      "correct": 378,
+      "emit_term": 20,
+      "empty": 11,
+      "exact": 370,
+      "pep": 73.828,
+      "states": 13145
+    },
+    "c2term vs c2": {
+      "ci95": [
+        -0.391,
+        0.977
+      ],
+      "gain": 2,
+      "loss": 1,
+      "p": 1.0,
+      "pp": 0.195
+    },
+    "descriptive_union": {
+      "any_single": 394,
+      "dual_only": 3,
+      "missed_by_dual": 10
+    },
+    "dualterm": {
+      "aa": 74.933,
+      "correct": 387,
+      "emit_term": 7,
+      "empty": 42,
+      "exact": 377,
+      "pep": 75.586,
+      "states": 6812
+    },
+    "dualterm vs best": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "gain": 0,
+      "loss": 0,
+      "p": 1.0,
+      "pp": 0.0
+    },
+    "dualterm vs c2term": {
+      "ci95": [
+        0.391,
+        3.32
+      ],
+      "gain": 12,
+      "loss": 3,
+      "p": 0.035156,
+      "pp": 1.758
+    },
+    "dualterm vs n2": {
+      "ci95": [
+        -0.977,
+        2.148
+      ],
+      "gain": 10,
+      "loss": 7,
+      "p": 0.62906,
+      "pp": 0.586
+    },
+    "n": 512,
+    "n2": {
+      "aa": 77.603,
+      "correct": 384,
+      "empty": 24,
+      "exact": 366,
+      "pep": 75.0
+    }
+  },
+  "nine": {
+    "best": {
+      "aa": 69.398,
+      "correct": 1243,
+      "empty": 197,
+      "exact": 1211,
+      "pep": 62.778
+    },
+    "best vs c2term": {
+      "ci95": [
+        0.707,
+        2.527
+      ],
+      "gain": 62,
+      "loss": 30,
+      "p": 0.0011109,
+      "pp": 1.616
+    },
+    "c2": {
+      "aa": 66.633,
+      "correct": 1176,
+      "empty": 115,
+      "exact": 1146,
+      "pep": 59.394
+    },
+    "c2term": {
+      "aa": 69.002,
+      "correct": 1211,
+      "emit_term": 174,
+      "empty": 15,
+      "exact": 1180,
+      "pep": 61.162,
+      "states": 60986
+    },
+    "c2term vs c2": {
+      "ci95": [
+        1.111,
+        2.424
+      ],
+      "gain": 40,
+      "loss": 5,
+      "p": 7.8784e-08,
+      "pp": 1.768
+    },
+    "descriptive_union": {
+      "any_single": 1275,
+      "dual_only": 25,
+      "missed_by_dual": 57
+    },
+    "dualterm": {
+      "aa": 69.329,
+      "correct": 1243,
+      "emit_term": 86,
+      "empty": 196,
+      "exact": 1211,
+      "pep": 62.778,
+      "states": 31466
+    },
+    "dualterm vs best": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "gain": 0,
+      "loss": 0,
+      "p": 1.0,
+      "pp": 0.0
+    },
+    "dualterm vs c2term": {
+      "ci95": [
+        0.707,
+        2.527
+      ],
+      "gain": 62,
+      "loss": 30,
+      "p": 0.0011109,
+      "pp": 1.616
+    },
+    "dualterm vs n2": {
+      "ci95": [
+        2.071,
+        4.192
+      ],
+      "gain": 91,
+      "loss": 29,
+      "p": 1.2187e-08,
+      "pp": 3.131
+    },
+    "n": 1980,
+    "n2": {
+      "aa": 70.44,
+      "correct": 1181,
+      "empty": 79,
+      "exact": 1150,
+      "pep": 59.646
+    }
+  },
+  "no_terminal": {
+    "best": {
+      "aa": 74.493,
+      "correct": 1199,
+      "empty": 151,
+      "exact": 1168,
+      "pep": 66.685
+    },
+    "best vs c2term": {
+      "ci95": [
+        0.556,
+        2.558
+      ],
+      "gain": 55,
+      "loss": 27,
+      "p": 0.0026425,
+      "pp": 1.557
+    },
+    "c2": {
+      "aa": 73.762,
+      "correct": 1176,
+      "empty": 44,
+      "exact": 1146,
+      "pep": 65.406
+    },
+    "c2term": {
+      "aa": 73.605,
+      "correct": 1171,
+      "emit_term": 87,
+      "empty": 13,
+      "exact": 1141,
+      "pep": 65.128,
+      "states": 54041
+    },
+    "c2term vs c2": {
+      "ci95": [
+        -0.556,
+        -0.056
+      ],
+      "gain": 0,
+      "loss": 5,
+      "p": 0.0625,
+      "pp": -0.278
+    },
+    "descriptive_union": {
+      "any_single": 1231,
+      "dual_only": 21,
+      "missed_by_dual": 53
+    },
+    "dualterm": {
+      "aa": 74.383,
+      "correct": 1199,
+      "emit_term": 15,
+      "empty": 151,
+      "exact": 1168,
+      "pep": 66.685,
+      "states": 27887
+    },
+    "dualterm vs best": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "gain": 0,
+      "loss": 0,
+      "p": 1.0,
+      "pp": 0.0
+    },
+    "dualterm vs c2term": {
+      "ci95": [
+        0.556,
+        2.558
+      ],
+      "gain": 55,
+      "loss": 27,
+      "p": 0.0026425,
+      "pp": 1.557
+    },
+    "dualterm vs n2": {
+      "ci95": [
+        2.058,
+        4.338
+      ],
+      "gain": 85,
+      "loss": 28,
+      "p": 7.3437e-08,
+      "pp": 3.17
+    },
+    "n": 1798,
+    "n2": {
+      "aa": 76.089,
+      "correct": 1142,
+      "empty": 55,
+      "exact": 1111,
+      "pep": 63.515
+    }
+  },
+  "terminal": {
+    "best": {
+      "aa": 30.458,
+      "correct": 44,
+      "empty": 46,
+      "exact": 43,
+      "pep": 24.176
+    },
+    "best vs c2term": {
+      "ci95": [
+        -1.099,
+        5.495
+      ],
+      "gain": 7,
+      "loss": 3,
+      "p": 0.34375,
+      "pp": 2.198
+    },
+    "c2": {
+      "aa": 12.151,
+      "correct": 0,
+      "empty": 71,
+      "exact": 0,
+      "pep": 0.0
+    },
+    "c2term": {
+      "aa": 33.822,
+      "correct": 40,
+      "emit_term": 87,
+      "empty": 2,
+      "exact": 39,
+      "pep": 21.978,
+      "states": 6945
+    },
+    "c2term vs c2": {
+      "ci95": [
+        17.033,
+        27.473
+      ],
+      "gain": 40,
+      "loss": 0,
+      "p": 1.819e-12,
+      "pp": 21.978
+    },
+    "descriptive_union": {
+      "any_single": 44,
+      "dual_only": 4,
+      "missed_by_dual": 4
+    },
+    "dualterm": {
+      "aa": 30.702,
+      "correct": 44,
+      "emit_term": 71,
+      "empty": 45,
+      "exact": 43,
+      "pep": 24.176,
+      "states": 3579
+    },
+    "dualterm vs best": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "gain": 0,
+      "loss": 0,
+      "p": 1.0,
+      "pp": 0.0
+    },
+    "dualterm vs c2term": {
+      "ci95": [
+        -1.099,
+        5.495
+      ],
+      "gain": 7,
+      "loss": 3,
+      "p": 0.34375,
+      "pp": 2.198
+    },
+    "dualterm vs n2": {
+      "ci95": [
+        0.0,
+        5.495
+      ],
+      "gain": 6,
+      "loss": 1,
+      "p": 0.125,
+      "pp": 2.747
+    },
+    "n": 182,
+    "n2": {
+      "aa": 27.258,
+      "correct": 39,
+      "empty": 24,
+      "exact": 39,
+      "pep": 21.429
+    }
+  }
+}

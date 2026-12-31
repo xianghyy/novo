@@ -1,0 +1,37 @@
+{
+  "(0.01, 2, False)": {
+    "n_seen": 18757,
+    "errors_seen": 164,
+    "both_missing_errors": 481,
+    "n_missing": 3579,
+    "errors_missing": 574
+  },
+  "(0.02, 2, False)": {
+    "n_seen": 19251,
+    "errors_seen": 189,
+    "both_missing_errors": 460,
+    "n_missing": 3085,
+    "errors_missing": 549
+  },
+  "(0.05, 2, False)": {
+    "n_seen": 19550,
+    "errors_seen": 217,
+    "both_missing_errors": 431,
+    "n_missing": 2786,
+    "errors_missing": 521
+  },
+  "(0.02, 3, False)": {
+    "n_seen": 19303,
+    "errors_seen": 191,
+    "both_missing_errors": 453,
+    "n_missing": 3033,
+    "errors_missing": 547
+  },
+  "(0.02, 2, True)": {
+    "n_seen": 19786,
+    "errors_seen": 261,
+    "both_missing_errors": 371,
+    "n_missing": 2550,
+    "errors_missing": 477
+  }
+}

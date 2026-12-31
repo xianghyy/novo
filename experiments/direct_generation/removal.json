@@ -1,0 +1,240 @@
+{
+  "all": {
+    "both_wrong": {
+      "control": 51,
+      "effect": {
+        "ci95": [
+          2.929,
+          4.596
+        ],
+        "gain": 75,
+        "loss": 1,
+        "p": 2.0382e-21,
+        "pp": 3.737
+      },
+      "natural": 51,
+      "target_removed": 125
+    },
+    "chose_target": {
+      "control": 1122,
+      "effect": {
+        "ci95": [
+          -29.343,
+          -25.303
+        ],
+        "gain": 15,
+        "loss": 556,
+        "p": 3.7777e-143,
+        "pp": -27.323
+      },
+      "natural": 1115,
+      "target_removed": 581
+    },
+    "dual": {
+      "control": 1902,
+      "effect": {
+        "ci95": [
+          -5.859,
+          -3.99
+        ],
+        "gain": 2,
+        "loss": 99,
+        "p": 4.0642e-27,
+        "pp": -4.899
+      },
+      "natural": 1904,
+      "target_removed": 1805
+    },
+    "n": 1980,
+    "opposite": {
+      "control": 1758,
+      "effect": {
+        "ci95": [
+          -1.414,
+          0.0
+        ],
+        "gain": 18,
+        "loss": 32,
+        "p": 0.064909,
+        "pp": -0.707
+      },
+      "natural": 1768,
+      "target_removed": 1744
+    },
+    "target": {
+      "control": 1889,
+      "effect": {
+        "ci95": [
+          -17.475,
+          -14.293
+        ],
+        "gain": 4,
+        "loss": 318,
+        "p": 1.0421e-88,
+        "pp": -15.859
+      },
+      "natural": 1893,
+      "target_removed": 1575
+    }
+  },
+  "control_intensity": 0.1727063886482607,
+  "mean_peaks": 1.4267676767676767,
+  "n": 1980,
+  "other_missing": {
+    "both_wrong": {
+      "control": 41,
+      "effect": {
+        "ci95": [
+          11.558,
+          18.342
+        ],
+        "gain": 59,
+        "loss": 0,
+        "p": 3.4694e-18,
+        "pp": 14.824
+      },
+      "natural": 41,
+      "target_removed": 100
+    },
+    "chose_target": {
+      "control": 330,
+      "effect": {
+        "ci95": [
+          -25.377,
+          -16.834
+        ],
+        "gain": 7,
+        "loss": 91,
+        "p": 9.4403e-20,
+        "pp": -21.106
+      },
+      "natural": 328,
+      "target_removed": 246
+    },
+    "dual": {
+      "control": 340,
+      "effect": {
+        "ci95": [
+          -21.859,
+          -14.322
+        ],
+        "gain": 1,
+        "loss": 73,
+        "p": 7.9409e-21,
+        "pp": -18.09
+      },
+      "natural": 341,
+      "target_removed": 268
+    },
+    "n": 398,
+    "opposite": {
+      "control": 223,
+      "effect": {
+        "ci95": [
+          -5.528,
+          0.0
+        ],
+        "gain": 12,
+        "loss": 23,
+        "p": 0.089531,
+        "pp": -2.764
+      },
+      "natural": 234,
+      "target_removed": 212
+    },
+    "target": {
+      "control": 351,
+      "effect": {
+        "ci95": [
+          -30.151,
+          -21.608
+        ],
+        "gain": 0,
+        "loss": 103,
+        "p": 1.9722e-31,
+        "pp": -25.879
+      },
+      "natural": 352,
+      "target_removed": 248
+    }
+  },
+  "other_visible": {
+    "both_wrong": {
+      "control": 10,
+      "effect": {
+        "ci95": [
+          0.442,
+          1.517
+        ],
+        "gain": 16,
+        "loss": 1,
+        "p": 0.00027466,
+        "pp": 0.948
+      },
+      "natural": 10,
+      "target_removed": 25
+    },
+    "chose_target": {
+      "control": 792,
+      "effect": {
+        "ci95": [
+          -31.226,
+          -26.612
+        ],
+        "gain": 8,
+        "loss": 465,
+        "p": 4.885e-126,
+        "pp": -28.887
+      },
+      "natural": 787,
+      "target_removed": 335
+    },
+    "dual": {
+      "control": 1562,
+      "effect": {
+        "ci95": [
+          -2.276,
+          -0.948
+        ],
+        "gain": 1,
+        "loss": 26,
+        "p": 4.1723e-07,
+        "pp": -1.58
+      },
+      "natural": 1563,
+      "target_removed": 1537
+    },
+    "n": 1582,
+    "opposite": {
+      "control": 1535,
+      "effect": {
+        "ci95": [
+          -0.695,
+          0.253
+        ],
+        "gain": 6,
+        "loss": 9,
+        "p": 0.60724,
+        "pp": -0.19
+      },
+      "natural": 1534,
+      "target_removed": 1532
+    },
+    "target": {
+      "control": 1538,
+      "effect": {
+        "ci95": [
+          -15.044,
+          -11.631
+        ],
+        "gain": 4,
+        "loss": 215,
+        "p": 2.255e-58,
+        "pp": -13.338
+      },
+      "natural": 1541,
+      "target_removed": 1327
+    }
+  },
+  "target_intensity": 0.17655065774992862
+}

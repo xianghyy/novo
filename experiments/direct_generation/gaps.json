@@ -1,0 +1,17 @@
+{
+  "chosen_2": 138,
+  "chosen_3": 49,
+  "chosen_4plus": 99,
+  "chosen_none_in_gap": 174,
+  "chosen_two_step": 138,
+  "chosen_two_step_predicted_second": 32,
+  "either_2": 190,
+  "either_3": 47,
+  "either_4plus": 49,
+  "either_none_in_gap": 174,
+  "predicted_second": 115,
+  "rank_2_chosen": 217,
+  "remaining_2": 84,
+  "remaining_ge_7": 270,
+  "total": 460
+}

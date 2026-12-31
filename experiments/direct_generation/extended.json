@@ -1,0 +1,2323 @@
+{
+  "HCFM": {
+    "complementarity": {
+      "transfer.beam2": {
+        "any_single": 389,
+        "gain_over_union": 7,
+        "intersection": 363,
+        "missed_among_union": 6
+      },
+      "transfer.best": {
+        "any_single": 389,
+        "gain_over_union": 5,
+        "intersection": 363,
+        "missed_among_union": 7
+      },
+      "transfer.look2": {
+        "any_single": 389,
+        "gain_over_union": 4,
+        "intersection": 363,
+        "missed_among_union": 8
+      }
+    },
+    "metrics": {
+      "hc2.coord": {
+        "aa": 78.502,
+        "correct": 412,
+        "empty": 26,
+        "exact": 410,
+        "n": 512,
+        "pep": 80.469
+      },
+      "mk1.best": {
+        "aa": 74.54,
+        "correct": 389,
+        "empty": 44,
+        "exact": 377,
+        "n": 512,
+        "pep": 75.977
+      },
+      "transfer.beam2": {
+        "aa": 77.238,
+        "correct": 390,
+        "empty": 29,
+        "exact": 378,
+        "max_states": 75,
+        "n": 512,
+        "pep": 76.172,
+        "per_spectrum": 25.693,
+        "states": 13155
+      },
+      "transfer.best": {
+        "aa": 74.933,
+        "correct": 387,
+        "empty": 42,
+        "exact": 377,
+        "n": 512,
+        "pep": 75.586
+      },
+      "transfer.c": {
+        "aa": 73.36,
+        "correct": 374,
+        "empty": 40,
+        "exact": 366,
+        "n": 512,
+        "pep": 73.047
+      },
+      "transfer.c2": {
+        "aa": 76.802,
+        "correct": 377,
+        "empty": 21,
+        "exact": 368,
+        "max_states": 79,
+        "n": 512,
+        "pep": 73.633,
+        "per_spectrum": 25.684,
+        "states": 13150
+      },
+      "transfer.look2": {
+        "aa": 75.622,
+        "correct": 385,
+        "empty": 30,
+        "exact": 374,
+        "max_states": 77,
+        "n": 512,
+        "pep": 75.195,
+        "per_spectrum": 25.887,
+        "states": 13254
+      },
+      "transfer.n": {
+        "aa": 75.411,
+        "correct": 378,
+        "empty": 36,
+        "exact": 363,
+        "n": 512,
+        "pep": 73.828
+      },
+      "transfer.n2": {
+        "aa": 77.603,
+        "correct": 384,
+        "empty": 24,
+        "exact": 366,
+        "max_states": 77,
+        "n": 512,
+        "pep": 75.0,
+        "per_spectrum": 25.68,
+        "states": 13148
+      }
+    },
+    "paired": {
+      "mk1.best minus hc2.coord": {
+        "ci95": [
+          -7.031,
+          -1.953
+        ],
+        "gain": 10,
+        "loss": 33,
+        "p": 0.00060611,
+        "pp": -4.492
+      },
+      "transfer.beam2 minus transfer.best": {
+        "ci95": [
+          0.0,
+          1.367
+        ],
+        "gain": 3,
+        "loss": 0,
+        "p": 0.25,
+        "pp": 0.586
+      },
+      "transfer.best minus hc2.coord": {
+        "ci95": [
+          -7.422,
+          -2.344
+        ],
+        "gain": 11,
+        "loss": 36,
+        "p": 0.000346,
+        "pp": -4.883
+      },
+      "transfer.best minus mk1.best": {
+        "ci95": [
+          -1.562,
+          0.586
+        ],
+        "gain": 3,
+        "loss": 5,
+        "p": 0.72656,
+        "pp": -0.391
+      },
+      "transfer.best minus transfer.c": {
+        "ci95": [
+          0.977,
+          4.102
+        ],
+        "gain": 15,
+        "loss": 2,
+        "p": 0.0023499,
+        "pp": 2.539
+      },
+      "transfer.best minus transfer.n": {
+        "ci95": [
+          0.195,
+          3.516
+        ],
+        "gain": 14,
+        "loss": 5,
+        "p": 0.063568,
+        "pp": 1.758
+      },
+      "transfer.c2 minus transfer.best": {
+        "ci95": [
+          -3.711,
+          -0.391
+        ],
+        "gain": 4,
+        "loss": 14,
+        "p": 0.030884,
+        "pp": -1.953
+      },
+      "transfer.look2 minus transfer.beam2": {
+        "ci95": [
+          -1.953,
+          -0.195
+        ],
+        "gain": 0,
+        "loss": 5,
+        "p": 0.0625,
+        "pp": -0.977
+      },
+      "transfer.look2 minus transfer.best": {
+        "ci95": [
+          -1.172,
+          0.391
+        ],
+        "gain": 1,
+        "loss": 3,
+        "p": 0.625,
+        "pp": -0.391
+      },
+      "transfer.n2 minus transfer.best": {
+        "ci95": [
+          -2.148,
+          0.977
+        ],
+        "gain": 7,
+        "loss": 10,
+        "p": 0.62906,
+        "pp": -0.586
+      }
+    }
+  },
+  "apis_mellifera": {
+    "complementarity": {
+      "transfer.beam2": {
+        "any_single": 123,
+        "gain_over_union": 7,
+        "intersection": 102,
+        "missed_among_union": 5
+      },
+      "transfer.best": {
+        "any_single": 123,
+        "gain_over_union": 7,
+        "intersection": 102,
+        "missed_among_union": 5
+      },
+      "transfer.look2": {
+        "any_single": 123,
+        "gain_over_union": 7,
+        "intersection": 102,
+        "missed_among_union": 5
+      }
+    },
+    "metrics": {
+      "hc2.coord": {
+        "aa": 59.314,
+        "correct": 103,
+        "empty": 27,
+        "exact": 102,
+        "n": 220,
+        "pep": 46.818
+      },
+      "mk1.best": {
+        "aa": 68.935,
+        "correct": 127,
+        "empty": 28,
+        "exact": 126,
+        "n": 220,
+        "pep": 57.727
+      },
+      "transfer.beam2": {
+        "aa": 71.64,
+        "correct": 125,
+        "empty": 13,
+        "exact": 123,
+        "max_states": 65,
+        "n": 220,
+        "pep": 56.818,
+        "per_spectrum": 31.791,
+        "states": 6994
+      },
+      "transfer.best": {
+        "aa": 68.015,
+        "correct": 125,
+        "empty": 27,
+        "exact": 123,
+        "n": 220,
+        "pep": 56.818
+      },
+      "transfer.c": {
+        "aa": 61.601,
+        "correct": 112,
+        "empty": 28,
+        "exact": 110,
+        "n": 220,
+        "pep": 50.909
+      },
+      "transfer.c2": {
+        "aa": 63.33,
+        "correct": 116,
+        "empty": 12,
+        "exact": 114,
+        "max_states": 65,
+        "n": 220,
+        "pep": 52.727,
+        "per_spectrum": 31.727,
+        "states": 6980
+      },
+      "transfer.look2": {
+        "aa": 72.002,
+        "correct": 125,
+        "empty": 11,
+        "exact": 123,
+        "max_states": 66,
+        "n": 220,
+        "pep": 56.818,
+        "per_spectrum": 31.895,
+        "states": 7017
+      },
+      "transfer.n": {
+        "aa": 66.481,
+        "correct": 113,
+        "empty": 22,
+        "exact": 111,
+        "n": 220,
+        "pep": 51.364
+      },
+      "transfer.n2": {
+        "aa": 70.552,
+        "correct": 115,
+        "empty": 6,
+        "exact": 113,
+        "max_states": 65,
+        "n": 220,
+        "pep": 52.273,
+        "per_spectrum": 31.918,
+        "states": 7022
+      }
+    },
+    "paired": {
+      "mk1.best minus hc2.coord": {
+        "ci95": [
+          5.909,
+          15.909
+        ],
+        "gain": 29,
+        "loss": 5,
+        "p": 3.8558e-05,
+        "pp": 10.909
+      },
+      "transfer.beam2 minus transfer.best": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "pp": 0.0
+      },
+      "transfer.best minus hc2.coord": {
+        "ci95": [
+          4.545,
+          15.455
+        ],
+        "gain": 30,
+        "loss": 8,
+        "p": 0.00047199,
+        "pp": 10.0
+      },
+      "transfer.best minus mk1.best": {
+        "ci95": [
+          -2.727,
+          0.909
+        ],
+        "gain": 1,
+        "loss": 3,
+        "p": 0.625,
+        "pp": -0.909
+      },
+      "transfer.best minus transfer.c": {
+        "ci95": [
+          2.273,
+          9.545
+        ],
+        "gain": 15,
+        "loss": 2,
+        "p": 0.0023499,
+        "pp": 5.909
+      },
+      "transfer.best minus transfer.n": {
+        "ci95": [
+          1.818,
+          9.091
+        ],
+        "gain": 15,
+        "loss": 3,
+        "p": 0.0075378,
+        "pp": 5.455
+      },
+      "transfer.c2 minus transfer.best": {
+        "ci95": [
+          -7.273,
+          -0.909
+        ],
+        "gain": 2,
+        "loss": 11,
+        "p": 0.022461,
+        "pp": -4.091
+      },
+      "transfer.look2 minus transfer.beam2": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "pp": 0.0
+      },
+      "transfer.look2 minus transfer.best": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "pp": 0.0
+      },
+      "transfer.n2 minus transfer.best": {
+        "ci95": [
+          -8.182,
+          -0.909
+        ],
+        "gain": 4,
+        "loss": 14,
+        "p": 0.030884,
+        "pp": -4.545
+      }
+    }
+  },
+  "bacillus_subtilis": {
+    "complementarity": {
+      "transfer.beam2": {
+        "any_single": 166,
+        "gain_over_union": 6,
+        "intersection": 143,
+        "missed_among_union": 3
+      },
+      "transfer.best": {
+        "any_single": 166,
+        "gain_over_union": 5,
+        "intersection": 143,
+        "missed_among_union": 4
+      },
+      "transfer.look2": {
+        "any_single": 166,
+        "gain_over_union": 5,
+        "intersection": 143,
+        "missed_among_union": 6
+      }
+    },
+    "metrics": {
+      "hc2.coord": {
+        "aa": 71.297,
+        "correct": 137,
+        "empty": 18,
+        "exact": 134,
+        "n": 220,
+        "pep": 62.273
+      },
+      "mk1.best": {
+        "aa": 77.768,
+        "correct": 164,
+        "empty": 19,
+        "exact": 161,
+        "n": 220,
+        "pep": 74.545
+      },
+      "transfer.beam2": {
+        "aa": 79.494,
+        "correct": 169,
+        "empty": 9,
+        "exact": 167,
+        "max_states": 75,
+        "n": 220,
+        "pep": 76.818,
+        "per_spectrum": 30.709,
+        "states": 6756
+      },
+      "transfer.best": {
+        "aa": 77.739,
+        "correct": 167,
+        "empty": 15,
+        "exact": 165,
+        "n": 220,
+        "pep": 75.909
+      },
+      "transfer.c": {
+        "aa": 73.282,
+        "correct": 155,
+        "empty": 20,
+        "exact": 153,
+        "n": 220,
+        "pep": 70.455
+      },
+      "transfer.c2": {
+        "aa": 76.647,
+        "correct": 159,
+        "empty": 8,
+        "exact": 157,
+        "max_states": 75,
+        "n": 220,
+        "pep": 72.273,
+        "per_spectrum": 30.695,
+        "states": 6753
+      },
+      "transfer.look2": {
+        "aa": 78.401,
+        "correct": 165,
+        "empty": 8,
+        "exact": 163,
+        "max_states": 75,
+        "n": 220,
+        "pep": 75.0,
+        "per_spectrum": 30.791,
+        "states": 6774
+      },
+      "transfer.n": {
+        "aa": 76.416,
+        "correct": 154,
+        "empty": 15,
+        "exact": 152,
+        "n": 220,
+        "pep": 70.0
+      },
+      "transfer.n2": {
+        "aa": 78.689,
+        "correct": 156,
+        "empty": 6,
+        "exact": 154,
+        "max_states": 75,
+        "n": 220,
+        "pep": 70.909,
+        "per_spectrum": 30.736,
+        "states": 6762
+      }
+    },
+    "paired": {
+      "mk1.best minus hc2.coord": {
+        "ci95": [
+          7.273,
+          17.727
+        ],
+        "gain": 32,
+        "loss": 5,
+        "p": 7.4275e-06,
+        "pp": 12.273
+      },
+      "transfer.beam2 minus transfer.best": {
+        "ci95": [
+          -0.909,
+          2.727
+        ],
+        "gain": 3,
+        "loss": 1,
+        "p": 0.625,
+        "pp": 0.909
+      },
+      "transfer.best minus hc2.coord": {
+        "ci95": [
+          8.182,
+          19.091
+        ],
+        "gain": 35,
+        "loss": 5,
+        "p": 1.3826e-06,
+        "pp": 13.636
+      },
+      "transfer.best minus mk1.best": {
+        "ci95": [
+          -0.455,
+          3.636
+        ],
+        "gain": 4,
+        "loss": 1,
+        "p": 0.375,
+        "pp": 1.364
+      },
+      "transfer.best minus transfer.c": {
+        "ci95": [
+          2.273,
+          9.091
+        ],
+        "gain": 14,
+        "loss": 2,
+        "p": 0.0041809,
+        "pp": 5.455
+      },
+      "transfer.best minus transfer.n": {
+        "ci95": [
+          2.273,
+          9.545
+        ],
+        "gain": 15,
+        "loss": 2,
+        "p": 0.0023499,
+        "pp": 5.909
+      },
+      "transfer.c2 minus transfer.best": {
+        "ci95": [
+          -7.273,
+          0.0
+        ],
+        "gain": 5,
+        "loss": 13,
+        "p": 0.096252,
+        "pp": -3.636
+      },
+      "transfer.look2 minus transfer.beam2": {
+        "ci95": [
+          -3.636,
+          -0.455
+        ],
+        "gain": 0,
+        "loss": 4,
+        "p": 0.125,
+        "pp": -1.818
+      },
+      "transfer.look2 minus transfer.best": {
+        "ci95": [
+          -2.727,
+          0.909
+        ],
+        "gain": 1,
+        "loss": 3,
+        "p": 0.625,
+        "pp": -0.909
+      },
+      "transfer.n2 minus transfer.best": {
+        "ci95": [
+          -8.636,
+          -1.818
+        ],
+        "gain": 2,
+        "loss": 13,
+        "p": 0.0073853,
+        "pp": -5.0
+      }
+    }
+  },
+  "candidatus_endoloripes": {
+    "complementarity": {
+      "transfer.beam2": {
+        "any_single": 134,
+        "gain_over_union": 5,
+        "intersection": 109,
+        "missed_among_union": 7
+      },
+      "transfer.best": {
+        "any_single": 134,
+        "gain_over_union": 2,
+        "intersection": 109,
+        "missed_among_union": 7
+      },
+      "transfer.look2": {
+        "any_single": 134,
+        "gain_over_union": 2,
+        "intersection": 109,
+        "missed_among_union": 7
+      }
+    },
+    "metrics": {
+      "hc2.coord": {
+        "aa": 61.911,
+        "correct": 91,
+        "empty": 22,
+        "exact": 88,
+        "n": 220,
+        "pep": 41.364
+      },
+      "mk1.best": {
+        "aa": 71.952,
+        "correct": 131,
+        "empty": 27,
+        "exact": 124,
+        "n": 220,
+        "pep": 59.545
+      },
+      "transfer.beam2": {
+        "aa": 75.564,
+        "correct": 132,
+        "empty": 13,
+        "exact": 125,
+        "max_states": 72,
+        "n": 220,
+        "pep": 60.0,
+        "per_spectrum": 34.5,
+        "states": 7590
+      },
+      "transfer.best": {
+        "aa": 72.49,
+        "correct": 129,
+        "empty": 22,
+        "exact": 122,
+        "n": 220,
+        "pep": 58.636
+      },
+      "transfer.c": {
+        "aa": 67.008,
+        "correct": 118,
+        "empty": 20,
+        "exact": 112,
+        "n": 220,
+        "pep": 53.636
+      },
+      "transfer.c2": {
+        "aa": 73.156,
+        "correct": 121,
+        "empty": 6,
+        "exact": 115,
+        "max_states": 72,
+        "n": 220,
+        "pep": 55.0,
+        "per_spectrum": 34.395,
+        "states": 7567
+      },
+      "transfer.look2": {
+        "aa": 75.845,
+        "correct": 129,
+        "empty": 13,
+        "exact": 122,
+        "max_states": 70,
+        "n": 220,
+        "pep": 58.636,
+        "per_spectrum": 34.65,
+        "states": 7623
+      },
+      "transfer.n": {
+        "aa": 70.722,
+        "correct": 125,
+        "empty": 22,
+        "exact": 118,
+        "n": 220,
+        "pep": 56.818
+      },
+      "transfer.n2": {
+        "aa": 74.462,
+        "correct": 126,
+        "empty": 9,
+        "exact": 118,
+        "max_states": 73,
+        "n": 220,
+        "pep": 57.273,
+        "per_spectrum": 34.623,
+        "states": 7617
+      }
+    },
+    "paired": {
+      "mk1.best minus hc2.coord": {
+        "ci95": [
+          12.727,
+          23.636
+        ],
+        "gain": 42,
+        "loss": 2,
+        "p": 1.1266e-10,
+        "pp": 18.182
+      },
+      "transfer.beam2 minus transfer.best": {
+        "ci95": [
+          0.0,
+          3.182
+        ],
+        "gain": 3,
+        "loss": 0,
+        "p": 0.25,
+        "pp": 1.364
+      },
+      "transfer.best minus hc2.coord": {
+        "ci95": [
+          11.818,
+          22.727
+        ],
+        "gain": 41,
+        "loss": 3,
+        "p": 1.6183e-09,
+        "pp": 17.273
+      },
+      "transfer.best minus mk1.best": {
+        "ci95": [
+          -2.727,
+          0.909
+        ],
+        "gain": 1,
+        "loss": 3,
+        "p": 0.625,
+        "pp": -0.909
+      },
+      "transfer.best minus transfer.c": {
+        "ci95": [
+          1.818,
+          8.636
+        ],
+        "gain": 13,
+        "loss": 2,
+        "p": 0.0073853,
+        "pp": 5.0
+      },
+      "transfer.best minus transfer.n": {
+        "ci95": [
+          -1.364,
+          5.0
+        ],
+        "gain": 9,
+        "loss": 5,
+        "p": 0.42395,
+        "pp": 1.818
+      },
+      "transfer.c2 minus transfer.best": {
+        "ci95": [
+          -6.818,
+          -0.455
+        ],
+        "gain": 3,
+        "loss": 11,
+        "p": 0.057373,
+        "pp": -3.636
+      },
+      "transfer.look2 minus transfer.beam2": {
+        "ci95": [
+          -3.182,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 3,
+        "p": 0.25,
+        "pp": -1.364
+      },
+      "transfer.look2 minus transfer.best": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "pp": 0.0
+      },
+      "transfer.n2 minus transfer.best": {
+        "ci95": [
+          -4.545,
+          1.818
+        ],
+        "gain": 5,
+        "loss": 8,
+        "p": 0.58105,
+        "pp": -1.364
+      }
+    }
+  },
+  "h_sapiens": {
+    "complementarity": {
+      "transfer.beam2": {
+        "any_single": 60,
+        "gain_over_union": 1,
+        "intersection": 48,
+        "missed_among_union": 7
+      },
+      "transfer.best": {
+        "any_single": 60,
+        "gain_over_union": 0,
+        "intersection": 48,
+        "missed_among_union": 7
+      },
+      "transfer.look2": {
+        "any_single": 60,
+        "gain_over_union": 0,
+        "intersection": 48,
+        "missed_among_union": 7
+      }
+    },
+    "metrics": {
+      "hc2.coord": {
+        "aa": 22.439,
+        "correct": 47,
+        "empty": 47,
+        "exact": 47,
+        "n": 220,
+        "pep": 21.364
+      },
+      "mk1.best": {
+        "aa": 25.362,
+        "correct": 57,
+        "empty": 55,
+        "exact": 56,
+        "n": 220,
+        "pep": 25.909
+      },
+      "transfer.beam2": {
+        "aa": 27.763,
+        "correct": 54,
+        "empty": 39,
+        "exact": 53,
+        "max_states": 79,
+        "n": 220,
+        "pep": 24.545,
+        "per_spectrum": 35.541,
+        "states": 7819
+      },
+      "transfer.best": {
+        "aa": 25.6,
+        "correct": 53,
+        "empty": 52,
+        "exact": 52,
+        "n": 220,
+        "pep": 24.091
+      },
+      "transfer.c": {
+        "aa": 23.271,
+        "correct": 56,
+        "empty": 45,
+        "exact": 55,
+        "n": 220,
+        "pep": 25.455
+      },
+      "transfer.c2": {
+        "aa": 26.099,
+        "correct": 58,
+        "empty": 26,
+        "exact": 57,
+        "max_states": 79,
+        "n": 220,
+        "pep": 26.364,
+        "per_spectrum": 35.282,
+        "states": 7762
+      },
+      "transfer.look2": {
+        "aa": 28.167,
+        "correct": 53,
+        "empty": 35,
+        "exact": 52,
+        "max_states": 79,
+        "n": 220,
+        "pep": 24.091,
+        "per_spectrum": 35.664,
+        "states": 7846
+      },
+      "transfer.n": {
+        "aa": 24.911,
+        "correct": 52,
+        "empty": 42,
+        "exact": 51,
+        "n": 220,
+        "pep": 23.636
+      },
+      "transfer.n2": {
+        "aa": 26.171,
+        "correct": 53,
+        "empty": 27,
+        "exact": 52,
+        "max_states": 79,
+        "n": 220,
+        "pep": 24.091,
+        "per_spectrum": 35.727,
+        "states": 7860
+      }
+    },
+    "paired": {
+      "mk1.best minus hc2.coord": {
+        "ci95": [
+          1.364,
+          7.727
+        ],
+        "gain": 12,
+        "loss": 2,
+        "p": 0.012939,
+        "pp": 4.545
+      },
+      "transfer.beam2 minus transfer.best": {
+        "ci95": [
+          0.0,
+          1.364
+        ],
+        "gain": 1,
+        "loss": 0,
+        "p": 1.0,
+        "pp": 0.455
+      },
+      "transfer.best minus hc2.coord": {
+        "ci95": [
+          -0.455,
+          5.909
+        ],
+        "gain": 9,
+        "loss": 3,
+        "p": 0.146,
+        "pp": 2.727
+      },
+      "transfer.best minus mk1.best": {
+        "ci95": [
+          -3.636,
+          -0.455
+        ],
+        "gain": 0,
+        "loss": 4,
+        "p": 0.125,
+        "pp": -1.818
+      },
+      "transfer.best minus transfer.c": {
+        "ci95": [
+          -3.636,
+          0.909
+        ],
+        "gain": 2,
+        "loss": 5,
+        "p": 0.45312,
+        "pp": -1.364
+      },
+      "transfer.best minus transfer.n": {
+        "ci95": [
+          -1.364,
+          2.273
+        ],
+        "gain": 3,
+        "loss": 2,
+        "p": 1.0,
+        "pp": 0.455
+      },
+      "transfer.c2 minus transfer.best": {
+        "ci95": [
+          0.0,
+          4.545
+        ],
+        "gain": 6,
+        "loss": 1,
+        "p": 0.125,
+        "pp": 2.273
+      },
+      "transfer.look2 minus transfer.beam2": {
+        "ci95": [
+          -1.364,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 1,
+        "p": 1.0,
+        "pp": -0.455
+      },
+      "transfer.look2 minus transfer.best": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "pp": 0.0
+      },
+      "transfer.n2 minus transfer.best": {
+        "ci95": [
+          -1.818,
+          1.818
+        ],
+        "gain": 2,
+        "loss": 2,
+        "p": 1.0,
+        "pp": 0.0
+      }
+    }
+  },
+  "methanosarcina_mazei": {
+    "complementarity": {
+      "transfer.beam2": {
+        "any_single": 160,
+        "gain_over_union": 2,
+        "intersection": 142,
+        "missed_among_union": 2
+      },
+      "transfer.best": {
+        "any_single": 160,
+        "gain_over_union": 2,
+        "intersection": 142,
+        "missed_among_union": 2
+      },
+      "transfer.look2": {
+        "any_single": 160,
+        "gain_over_union": 2,
+        "intersection": 142,
+        "missed_among_union": 5
+      }
+    },
+    "metrics": {
+      "hc2.coord": {
+        "aa": 68.261,
+        "correct": 130,
+        "empty": 21,
+        "exact": 121,
+        "n": 220,
+        "pep": 59.091
+      },
+      "mk1.best": {
+        "aa": 76.845,
+        "correct": 160,
+        "empty": 18,
+        "exact": 153,
+        "n": 220,
+        "pep": 72.727
+      },
+      "transfer.beam2": {
+        "aa": 80.234,
+        "correct": 160,
+        "empty": 9,
+        "exact": 153,
+        "max_states": 69,
+        "n": 220,
+        "pep": 72.727,
+        "per_spectrum": 27.836,
+        "states": 6124
+      },
+      "transfer.best": {
+        "aa": 77.985,
+        "correct": 160,
+        "empty": 18,
+        "exact": 153,
+        "n": 220,
+        "pep": 72.727
+      },
+      "transfer.c": {
+        "aa": 71.017,
+        "correct": 148,
+        "empty": 27,
+        "exact": 142,
+        "n": 220,
+        "pep": 67.273
+      },
+      "transfer.c2": {
+        "aa": 73.329,
+        "correct": 149,
+        "empty": 14,
+        "exact": 143,
+        "max_states": 66,
+        "n": 220,
+        "pep": 67.727,
+        "per_spectrum": 27.836,
+        "states": 6124
+      },
+      "transfer.look2": {
+        "aa": 78.777,
+        "correct": 157,
+        "empty": 10,
+        "exact": 150,
+        "max_states": 69,
+        "n": 220,
+        "pep": 71.364,
+        "per_spectrum": 28.077,
+        "states": 6177
+      },
+      "transfer.n": {
+        "aa": 76.307,
+        "correct": 154,
+        "empty": 9,
+        "exact": 148,
+        "n": 220,
+        "pep": 70.0
+      },
+      "transfer.n2": {
+        "aa": 75.927,
+        "correct": 155,
+        "empty": 4,
+        "exact": 148,
+        "max_states": 66,
+        "n": 220,
+        "pep": 70.455,
+        "per_spectrum": 27.905,
+        "states": 6139
+      }
+    },
+    "paired": {
+      "mk1.best minus hc2.coord": {
+        "ci95": [
+          8.636,
+          19.091
+        ],
+        "gain": 34,
+        "loss": 4,
+        "p": 6.0385e-07,
+        "pp": 13.636
+      },
+      "transfer.beam2 minus transfer.best": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "pp": 0.0
+      },
+      "transfer.best minus hc2.coord": {
+        "ci95": [
+          8.636,
+          19.091
+        ],
+        "gain": 34,
+        "loss": 4,
+        "p": 6.0385e-07,
+        "pp": 13.636
+      },
+      "transfer.best minus mk1.best": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "pp": 0.0
+      },
+      "transfer.best minus transfer.c": {
+        "ci95": [
+          2.273,
+          8.636
+        ],
+        "gain": 13,
+        "loss": 1,
+        "p": 0.0018311,
+        "pp": 5.455
+      },
+      "transfer.best minus transfer.n": {
+        "ci95": [
+          0.455,
+          5.455
+        ],
+        "gain": 7,
+        "loss": 1,
+        "p": 0.070312,
+        "pp": 2.727
+      },
+      "transfer.c2 minus transfer.best": {
+        "ci95": [
+          -8.182,
+          -1.818
+        ],
+        "gain": 1,
+        "loss": 12,
+        "p": 0.003418,
+        "pp": -5.0
+      },
+      "transfer.look2 minus transfer.beam2": {
+        "ci95": [
+          -3.182,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 3,
+        "p": 0.25,
+        "pp": -1.364
+      },
+      "transfer.look2 minus transfer.best": {
+        "ci95": [
+          -3.182,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 3,
+        "p": 0.25,
+        "pp": -1.364
+      },
+      "transfer.n2 minus transfer.best": {
+        "ci95": [
+          -5.0,
+          0.455
+        ],
+        "gain": 2,
+        "loss": 7,
+        "p": 0.17969,
+        "pp": -2.273
+      }
+    }
+  },
+  "mus_musculus": {
+    "complementarity": {
+      "transfer.beam2": {
+        "any_single": 116,
+        "gain_over_union": 7,
+        "intersection": 93,
+        "missed_among_union": 7
+      },
+      "transfer.best": {
+        "any_single": 116,
+        "gain_over_union": 6,
+        "intersection": 93,
+        "missed_among_union": 8
+      },
+      "transfer.look2": {
+        "any_single": 116,
+        "gain_over_union": 5,
+        "intersection": 93,
+        "missed_among_union": 8
+      }
+    },
+    "metrics": {
+      "hc2.coord": {
+        "aa": 59.247,
+        "correct": 81,
+        "empty": 28,
+        "exact": 81,
+        "n": 220,
+        "pep": 36.818
+      },
+      "mk1.best": {
+        "aa": 71.45,
+        "correct": 112,
+        "empty": 23,
+        "exact": 109,
+        "n": 220,
+        "pep": 50.909
+      },
+      "transfer.beam2": {
+        "aa": 74.213,
+        "correct": 116,
+        "empty": 13,
+        "exact": 113,
+        "max_states": 67,
+        "n": 220,
+        "pep": 52.727,
+        "per_spectrum": 29.836,
+        "states": 6564
+      },
+      "transfer.best": {
+        "aa": 70.803,
+        "correct": 114,
+        "empty": 23,
+        "exact": 111,
+        "n": 220,
+        "pep": 51.818
+      },
+      "transfer.c": {
+        "aa": 60.453,
+        "correct": 102,
+        "empty": 30,
+        "exact": 101,
+        "n": 220,
+        "pep": 46.364
+      },
+      "transfer.c2": {
+        "aa": 62.952,
+        "correct": 103,
+        "empty": 18,
+        "exact": 102,
+        "max_states": 63,
+        "n": 220,
+        "pep": 46.818,
+        "per_spectrum": 29.586,
+        "states": 6509
+      },
+      "transfer.look2": {
+        "aa": 73.478,
+        "correct": 113,
+        "empty": 14,
+        "exact": 110,
+        "max_states": 67,
+        "n": 220,
+        "pep": 51.364,
+        "per_spectrum": 29.95,
+        "states": 6589
+      },
+      "transfer.n": {
+        "aa": 70.656,
+        "correct": 107,
+        "empty": 13,
+        "exact": 107,
+        "n": 220,
+        "pep": 48.636
+      },
+      "transfer.n2": {
+        "aa": 74.184,
+        "correct": 108,
+        "empty": 6,
+        "exact": 108,
+        "max_states": 73,
+        "n": 220,
+        "pep": 49.091,
+        "per_spectrum": 29.85,
+        "states": 6567
+      }
+    },
+    "paired": {
+      "mk1.best minus hc2.coord": {
+        "ci95": [
+          8.636,
+          19.545
+        ],
+        "gain": 36,
+        "loss": 5,
+        "p": 7.8416e-07,
+        "pp": 14.091
+      },
+      "transfer.beam2 minus transfer.best": {
+        "ci95": [
+          0.0,
+          2.273
+        ],
+        "gain": 2,
+        "loss": 0,
+        "p": 0.5,
+        "pp": 0.909
+      },
+      "transfer.best minus hc2.coord": {
+        "ci95": [
+          9.545,
+          20.455
+        ],
+        "gain": 37,
+        "loss": 4,
+        "p": 1.0258e-07,
+        "pp": 15.0
+      },
+      "transfer.best minus mk1.best": {
+        "ci95": [
+          -0.909,
+          2.727
+        ],
+        "gain": 3,
+        "loss": 1,
+        "p": 0.625,
+        "pp": 0.909
+      },
+      "transfer.best minus transfer.c": {
+        "ci95": [
+          1.818,
+          9.091
+        ],
+        "gain": 15,
+        "loss": 3,
+        "p": 0.0075378,
+        "pp": 5.455
+      },
+      "transfer.best minus transfer.n": {
+        "ci95": [
+          -0.455,
+          6.818
+        ],
+        "gain": 12,
+        "loss": 5,
+        "p": 0.14346,
+        "pp": 3.182
+      },
+      "transfer.c2 minus transfer.best": {
+        "ci95": [
+          -9.091,
+          -1.364
+        ],
+        "gain": 4,
+        "loss": 15,
+        "p": 0.019211,
+        "pp": -5.0
+      },
+      "transfer.look2 minus transfer.beam2": {
+        "ci95": [
+          -3.182,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 3,
+        "p": 0.25,
+        "pp": -1.364
+      },
+      "transfer.look2 minus transfer.best": {
+        "ci95": [
+          -2.273,
+          0.909
+        ],
+        "gain": 1,
+        "loss": 2,
+        "p": 1.0,
+        "pp": -0.455
+      },
+      "transfer.n2 minus transfer.best": {
+        "ci95": [
+          -6.364,
+          0.455
+        ],
+        "gain": 4,
+        "loss": 10,
+        "p": 0.17957,
+        "pp": -2.727
+      }
+    }
+  },
+  "nine": {
+    "complementarity": {
+      "transfer.beam2": {
+        "any_single": 1251,
+        "gain_over_union": 46,
+        "intersection": 1065,
+        "missed_among_union": 40
+      },
+      "transfer.best": {
+        "any_single": 1251,
+        "gain_over_union": 35,
+        "intersection": 1065,
+        "missed_among_union": 43
+      },
+      "transfer.look2": {
+        "any_single": 1251,
+        "gain_over_union": 38,
+        "intersection": 1065,
+        "missed_among_union": 51
+      }
+    },
+    "metrics": {
+      "hc2.coord": {
+        "aa": 61.192,
+        "correct": 1002,
+        "empty": 222,
+        "exact": 970,
+        "n": 1980,
+        "pep": 50.606
+      },
+      "mk1.best": {
+        "aa": 69.235,
+        "correct": 1249,
+        "empty": 208,
+        "exact": 1215,
+        "n": 1980,
+        "pep": 63.081
+      },
+      "transfer.beam2": {
+        "aa": 71.824,
+        "correct": 1257,
+        "empty": 121,
+        "exact": 1224,
+        "max_states": 79,
+        "n": 1980,
+        "pep": 63.485,
+        "per_spectrum": 30.888,
+        "states": 61159
+      },
+      "transfer.best": {
+        "aa": 69.398,
+        "correct": 1243,
+        "empty": 197,
+        "exact": 1211,
+        "n": 1980,
+        "pep": 62.778
+      },
+      "transfer.c": {
+        "aa": 63.919,
+        "correct": 1153,
+        "empty": 219,
+        "exact": 1124,
+        "n": 1980,
+        "pep": 58.232
+      },
+      "transfer.c2": {
+        "aa": 66.633,
+        "correct": 1176,
+        "empty": 115,
+        "exact": 1146,
+        "max_states": 79,
+        "n": 1980,
+        "pep": 59.394,
+        "per_spectrum": 30.825,
+        "states": 61034
+      },
+      "transfer.look2": {
+        "aa": 71.478,
+        "correct": 1238,
+        "empty": 118,
+        "exact": 1205,
+        "max_states": 79,
+        "n": 1980,
+        "pep": 62.525,
+        "per_spectrum": 31.019,
+        "states": 61417
+      },
+      "transfer.n": {
+        "aa": 67.59,
+        "correct": 1163,
+        "empty": 169,
+        "exact": 1135,
+        "n": 1980,
+        "pep": 58.737
+      },
+      "transfer.n2": {
+        "aa": 70.44,
+        "correct": 1181,
+        "empty": 79,
+        "exact": 1150,
+        "max_states": 79,
+        "n": 1980,
+        "pep": 59.646,
+        "per_spectrum": 30.96,
+        "states": 61300
+      }
+    },
+    "paired": {
+      "mk1.best minus hc2.coord": {
+        "ci95": [
+          10.859,
+          14.091
+        ],
+        "gain": 275,
+        "loss": 28,
+        "p": 3.7365e-52,
+        "pp": 12.475
+      },
+      "transfer.beam2 minus transfer.best": {
+        "ci95": [
+          0.354,
+          1.111
+        ],
+        "gain": 15,
+        "loss": 1,
+        "p": 0.0005188,
+        "pp": 0.707
+      },
+      "transfer.best minus hc2.coord": {
+        "ci95": [
+          10.505,
+          13.788
+        ],
+        "gain": 275,
+        "loss": 34,
+        "p": 5.1213e-48,
+        "pp": 12.172
+      },
+      "transfer.best minus mk1.best": {
+        "ci95": [
+          -0.859,
+          0.253
+        ],
+        "gain": 14,
+        "loss": 20,
+        "p": 0.39153,
+        "pp": -0.303
+      },
+      "transfer.best minus transfer.c": {
+        "ci95": [
+          3.485,
+          5.606
+        ],
+        "gain": 107,
+        "loss": 17,
+        "p": 3.8444e-17,
+        "pp": 4.545
+      },
+      "transfer.best minus transfer.n": {
+        "ci95": [
+          2.929,
+          5.152
+        ],
+        "gain": 106,
+        "loss": 26,
+        "p": 1.1683e-12,
+        "pp": 4.04
+      },
+      "transfer.c2 minus transfer.best": {
+        "ci95": [
+          -4.444,
+          -2.323
+        ],
+        "gain": 27,
+        "loss": 94,
+        "p": 7.1351e-10,
+        "pp": -3.384
+      },
+      "transfer.look2 minus transfer.beam2": {
+        "ci95": [
+          -1.465,
+          -0.505
+        ],
+        "gain": 2,
+        "loss": 21,
+        "p": 6.6042e-05,
+        "pp": -0.96
+      },
+      "transfer.look2 minus transfer.best": {
+        "ci95": [
+          -0.657,
+          0.152
+        ],
+        "gain": 6,
+        "loss": 11,
+        "p": 0.33231,
+        "pp": -0.253
+      },
+      "transfer.n2 minus transfer.best": {
+        "ci95": [
+          -4.192,
+          -2.071
+        ],
+        "gain": 29,
+        "loss": 91,
+        "p": 1.2187e-08,
+        "pp": -3.131
+      }
+    }
+  },
+  "runtime_seconds": {
+    "hc2.coord": 79.44,
+    "mk1.best": 72.66,
+    "transfer.beam2": 135.58,
+    "transfer.best": 76.6,
+    "transfer.c": 72.45,
+    "transfer.c2": 80.19,
+    "transfer.look2": 136.41,
+    "transfer.n": 72.54,
+    "transfer.n2": 78.65
+  },
+  "saccharomyces_cerevisiae": {
+    "complementarity": {
+      "transfer.beam2": {
+        "any_single": 153,
+        "gain_over_union": 13,
+        "intersection": 123,
+        "missed_among_union": 2
+      },
+      "transfer.best": {
+        "any_single": 153,
+        "gain_over_union": 10,
+        "intersection": 123,
+        "missed_among_union": 3
+      },
+      "transfer.look2": {
+        "any_single": 153,
+        "gain_over_union": 11,
+        "intersection": 123,
+        "missed_among_union": 4
+      }
+    },
+    "metrics": {
+      "hc2.coord": {
+        "aa": 68.75,
+        "correct": 131,
+        "empty": 21,
+        "exact": 127,
+        "n": 220,
+        "pep": 59.545
+      },
+      "mk1.best": {
+        "aa": 76.377,
+        "correct": 159,
+        "empty": 16,
+        "exact": 156,
+        "n": 220,
+        "pep": 72.273
+      },
+      "transfer.beam2": {
+        "aa": 80.204,
+        "correct": 164,
+        "empty": 6,
+        "exact": 161,
+        "max_states": 69,
+        "n": 220,
+        "pep": 74.545,
+        "per_spectrum": 31.15,
+        "states": 6853
+      },
+      "transfer.best": {
+        "aa": 78.497,
+        "correct": 160,
+        "empty": 10,
+        "exact": 158,
+        "n": 220,
+        "pep": 72.727
+      },
+      "transfer.c": {
+        "aa": 69.108,
+        "correct": 142,
+        "empty": 21,
+        "exact": 140,
+        "n": 220,
+        "pep": 64.545
+      },
+      "transfer.c2": {
+        "aa": 71.889,
+        "correct": 146,
+        "empty": 12,
+        "exact": 143,
+        "max_states": 69,
+        "n": 220,
+        "pep": 66.364,
+        "per_spectrum": 31.127,
+        "states": 6848
+      },
+      "transfer.look2": {
+        "aa": 79.323,
+        "correct": 160,
+        "empty": 7,
+        "exact": 157,
+        "max_states": 69,
+        "n": 220,
+        "pep": 72.727,
+        "per_spectrum": 31.173,
+        "states": 6858
+      },
+      "transfer.n": {
+        "aa": 70.787,
+        "correct": 134,
+        "empty": 26,
+        "exact": 132,
+        "n": 220,
+        "pep": 60.909
+      },
+      "transfer.n2": {
+        "aa": 77.891,
+        "correct": 139,
+        "empty": 9,
+        "exact": 136,
+        "max_states": 69,
+        "n": 220,
+        "pep": 63.182,
+        "per_spectrum": 31.236,
+        "states": 6872
+      }
+    },
+    "paired": {
+      "mk1.best minus hc2.coord": {
+        "ci95": [
+          8.182,
+          17.727
+        ],
+        "gain": 30,
+        "loss": 2,
+        "p": 2.4633e-07,
+        "pp": 12.727
+      },
+      "transfer.beam2 minus transfer.best": {
+        "ci95": [
+          0.455,
+          3.636
+        ],
+        "gain": 4,
+        "loss": 0,
+        "p": 0.125,
+        "pp": 1.818
+      },
+      "transfer.best minus hc2.coord": {
+        "ci95": [
+          8.182,
+          18.182
+        ],
+        "gain": 32,
+        "loss": 3,
+        "p": 4.177e-07,
+        "pp": 13.182
+      },
+      "transfer.best minus mk1.best": {
+        "ci95": [
+          -1.818,
+          2.727
+        ],
+        "gain": 4,
+        "loss": 3,
+        "p": 1.0,
+        "pp": 0.455
+      },
+      "transfer.best minus transfer.c": {
+        "ci95": [
+          4.545,
+          11.818
+        ],
+        "gain": 18,
+        "loss": 0,
+        "p": 7.6294e-06,
+        "pp": 8.182
+      },
+      "transfer.best minus transfer.n": {
+        "ci95": [
+          7.273,
+          16.818
+        ],
+        "gain": 29,
+        "loss": 3,
+        "p": 2.556e-06,
+        "pp": 11.818
+      },
+      "transfer.c2 minus transfer.best": {
+        "ci95": [
+          -10.0,
+          -3.182
+        ],
+        "gain": 1,
+        "loss": 15,
+        "p": 0.0005188,
+        "pp": -6.364
+      },
+      "transfer.look2 minus transfer.beam2": {
+        "ci95": [
+          -3.636,
+          -0.455
+        ],
+        "gain": 0,
+        "loss": 4,
+        "p": 0.125,
+        "pp": -1.818
+      },
+      "transfer.look2 minus transfer.best": {
+        "ci95": [
+          -1.364,
+          1.364
+        ],
+        "gain": 1,
+        "loss": 1,
+        "p": 1.0,
+        "pp": 0.0
+      },
+      "transfer.n2 minus transfer.best": {
+        "ci95": [
+          -14.091,
+          -5.0
+        ],
+        "gain": 4,
+        "loss": 25,
+        "p": 0.00010372,
+        "pp": -9.545
+      }
+    }
+  },
+  "solanum_lycopersicum": {
+    "complementarity": {
+      "transfer.beam2": {
+        "any_single": 169,
+        "gain_over_union": 3,
+        "intersection": 151,
+        "missed_among_union": 3
+      },
+      "transfer.best": {
+        "any_single": 169,
+        "gain_over_union": 2,
+        "intersection": 151,
+        "missed_among_union": 3
+      },
+      "transfer.look2": {
+        "any_single": 169,
+        "gain_over_union": 3,
+        "intersection": 151,
+        "missed_among_union": 3
+      }
+    },
+    "metrics": {
+      "hc2.coord": {
+        "aa": 76.389,
+        "correct": 146,
+        "empty": 17,
+        "exact": 143,
+        "n": 220,
+        "pep": 66.364
+      },
+      "mk1.best": {
+        "aa": 84.219,
+        "correct": 170,
+        "empty": 12,
+        "exact": 168,
+        "n": 220,
+        "pep": 77.273
+      },
+      "transfer.beam2": {
+        "aa": 84.249,
+        "correct": 169,
+        "empty": 11,
+        "exact": 168,
+        "max_states": 73,
+        "n": 220,
+        "pep": 76.818,
+        "per_spectrum": 28.341,
+        "states": 6235
+      },
+      "transfer.best": {
+        "aa": 82.745,
+        "correct": 168,
+        "empty": 17,
+        "exact": 167,
+        "n": 220,
+        "pep": 76.364
+      },
+      "transfer.c": {
+        "aa": 79.49,
+        "correct": 160,
+        "empty": 13,
+        "exact": 158,
+        "n": 220,
+        "pep": 72.727
+      },
+      "transfer.c2": {
+        "aa": 79.982,
+        "correct": 161,
+        "empty": 9,
+        "exact": 159,
+        "max_states": 73,
+        "n": 220,
+        "pep": 73.182,
+        "per_spectrum": 28.432,
+        "states": 6255
+      },
+      "transfer.look2": {
+        "aa": 83.789,
+        "correct": 169,
+        "empty": 11,
+        "exact": 168,
+        "max_states": 74,
+        "n": 220,
+        "pep": 76.818,
+        "per_spectrum": 28.505,
+        "states": 6271
+      },
+      "transfer.n": {
+        "aa": 80.78,
+        "correct": 160,
+        "empty": 10,
+        "exact": 159,
+        "n": 220,
+        "pep": 72.727
+      },
+      "transfer.n2": {
+        "aa": 81.271,
+        "correct": 162,
+        "empty": 8,
+        "exact": 161,
+        "max_states": 72,
+        "n": 220,
+        "pep": 73.636,
+        "per_spectrum": 28.341,
+        "states": 6235
+      }
+    },
+    "paired": {
+      "mk1.best minus hc2.coord": {
+        "ci95": [
+          6.364,
+          15.455
+        ],
+        "gain": 26,
+        "loss": 2,
+        "p": 3.0324e-06,
+        "pp": 10.909
+      },
+      "transfer.beam2 minus transfer.best": {
+        "ci95": [
+          0.0,
+          1.364
+        ],
+        "gain": 1,
+        "loss": 0,
+        "p": 1.0,
+        "pp": 0.455
+      },
+      "transfer.best minus hc2.coord": {
+        "ci95": [
+          5.909,
+          14.545
+        ],
+        "gain": 24,
+        "loss": 2,
+        "p": 1.049e-05,
+        "pp": 10.0
+      },
+      "transfer.best minus mk1.best": {
+        "ci95": [
+          -2.273,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 2,
+        "p": 0.5,
+        "pp": -0.909
+      },
+      "transfer.best minus transfer.c": {
+        "ci95": [
+          0.909,
+          6.364
+        ],
+        "gain": 9,
+        "loss": 1,
+        "p": 0.021484,
+        "pp": 3.636
+      },
+      "transfer.best minus transfer.n": {
+        "ci95": [
+          0.909,
+          6.818
+        ],
+        "gain": 10,
+        "loss": 2,
+        "p": 0.038574,
+        "pp": 3.636
+      },
+      "transfer.c2 minus transfer.best": {
+        "ci95": [
+          -5.909,
+          -0.909
+        ],
+        "gain": 1,
+        "loss": 8,
+        "p": 0.039062,
+        "pp": -3.182
+      },
+      "transfer.look2 minus transfer.beam2": {
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 0,
+        "p": 1.0,
+        "pp": 0.0
+      },
+      "transfer.look2 minus transfer.best": {
+        "ci95": [
+          0.0,
+          1.364
+        ],
+        "gain": 1,
+        "loss": 0,
+        "p": 1.0,
+        "pp": 0.455
+      },
+      "transfer.n2 minus transfer.best": {
+        "ci95": [
+          -5.909,
+          0.0
+        ],
+        "gain": 3,
+        "loss": 9,
+        "p": 0.146,
+        "pp": -2.727
+      }
+    }
+  },
+  "vigna_mungo": {
+    "complementarity": {
+      "transfer.beam2": {
+        "any_single": 170,
+        "gain_over_union": 2,
+        "intersection": 154,
+        "missed_among_union": 4
+      },
+      "transfer.best": {
+        "any_single": 170,
+        "gain_over_union": 1,
+        "intersection": 154,
+        "missed_among_union": 4
+      },
+      "transfer.look2": {
+        "any_single": 170,
+        "gain_over_union": 3,
+        "intersection": 154,
+        "missed_among_union": 6
+      }
+    },
+    "metrics": {
+      "hc2.coord": {
+        "aa": 73.259,
+        "correct": 136,
+        "empty": 21,
+        "exact": 127,
+        "n": 220,
+        "pep": 61.818
+      },
+      "mk1.best": {
+        "aa": 81.269,
+        "correct": 169,
+        "empty": 10,
+        "exact": 162,
+        "n": 220,
+        "pep": 76.818
+      },
+      "transfer.beam2": {
+        "aa": 83.888,
+        "correct": 168,
+        "empty": 8,
+        "exact": 161,
+        "max_states": 75,
+        "n": 220,
+        "pep": 76.364,
+        "per_spectrum": 28.291,
+        "states": 6224
+      },
+      "transfer.best": {
+        "aa": 81.639,
+        "correct": 167,
+        "empty": 13,
+        "exact": 160,
+        "n": 220,
+        "pep": 75.909
+      },
+      "transfer.c": {
+        "aa": 80.715,
+        "correct": 160,
+        "empty": 15,
+        "exact": 153,
+        "n": 220,
+        "pep": 72.727
+      },
+      "transfer.c2": {
+        "aa": 82.317,
+        "correct": 163,
+        "empty": 10,
+        "exact": 156,
+        "max_states": 75,
+        "n": 220,
+        "pep": 74.091,
+        "per_spectrum": 28.345,
+        "states": 6236
+      },
+      "transfer.look2": {
+        "aa": 84.042,
+        "correct": 167,
+        "empty": 9,
+        "exact": 160,
+        "max_states": 73,
+        "n": 220,
+        "pep": 75.909,
+        "per_spectrum": 28.464,
+        "states": 6262
+      },
+      "transfer.n": {
+        "aa": 82.409,
+        "correct": 164,
+        "empty": 10,
+        "exact": 157,
+        "n": 220,
+        "pep": 74.545
+      },
+      "transfer.n2": {
+        "aa": 85.551,
+        "correct": 167,
+        "empty": 4,
+        "exact": 160,
+        "max_states": 78,
+        "n": 220,
+        "pep": 75.909,
+        "per_spectrum": 28.3,
+        "states": 6226
+      }
+    },
+    "paired": {
+      "mk1.best minus hc2.coord": {
+        "ci95": [
+          10.0,
+          20.0
+        ],
+        "gain": 34,
+        "loss": 1,
+        "p": 2.0955e-09,
+        "pp": 15.0
+      },
+      "transfer.beam2 minus transfer.best": {
+        "ci95": [
+          0.0,
+          1.364
+        ],
+        "gain": 1,
+        "loss": 0,
+        "p": 1.0,
+        "pp": 0.455
+      },
+      "transfer.best minus hc2.coord": {
+        "ci95": [
+          9.091,
+          19.091
+        ],
+        "gain": 33,
+        "loss": 2,
+        "p": 3.6729e-08,
+        "pp": 14.091
+      },
+      "transfer.best minus mk1.best": {
+        "ci95": [
+          -2.727,
+          0.909
+        ],
+        "gain": 1,
+        "loss": 3,
+        "p": 0.625,
+        "pp": -0.909
+      },
+      "transfer.best minus transfer.c": {
+        "ci95": [
+          0.909,
+          5.909
+        ],
+        "gain": 8,
+        "loss": 1,
+        "p": 0.039062,
+        "pp": 3.182
+      },
+      "transfer.best minus transfer.n": {
+        "ci95": [
+          -1.364,
+          4.091
+        ],
+        "gain": 6,
+        "loss": 3,
+        "p": 0.50781,
+        "pp": 1.364
+      },
+      "transfer.c2 minus transfer.best": {
+        "ci95": [
+          -5.0,
+          1.364
+        ],
+        "gain": 4,
+        "loss": 8,
+        "p": 0.3877,
+        "pp": -1.818
+      },
+      "transfer.look2 minus transfer.beam2": {
+        "ci95": [
+          -2.273,
+          1.364
+        ],
+        "gain": 2,
+        "loss": 3,
+        "p": 1.0,
+        "pp": -0.455
+      },
+      "transfer.look2 minus transfer.best": {
+        "ci95": [
+          -1.818,
+          1.818
+        ],
+        "gain": 2,
+        "loss": 2,
+        "p": 1.0,
+        "pp": 0.0
+      },
+      "transfer.n2 minus transfer.best": {
+        "ci95": [
+          -2.273,
+          2.273
+        ],
+        "gain": 3,
+        "loss": 3,
+        "p": 1.0,
+        "pp": 0.0
+      }
+    }
+  }
+}
