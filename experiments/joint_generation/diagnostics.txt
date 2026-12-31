@@ -1,0 +1,186 @@
+[overlap]
+HC 5 2347527 403261
+MKB 115 28507368 1037140
+dev nine n 864 C-terminal KR 800 HC/MKB Counter({(False, False): 707, (True, True): 82, (False, True): 71, (True, False): 4})
+dev hcval n 384 C-terminal KR 219 HC/MKB Counter({(False, False): 208, (False, True): 176})
+confirm nine n 1728 C-terminal KR 1593 HC/MKB Counter({(False, False): 1398, (True, True): 174, (False, True): 143, (True, False): 13})
+confirm hcval n 512 C-terminal KR 287 HC/MKB Counter({(False, False): 284, (False, True): 228})
+
+[sample]
+excluded evaluation backbones 15932
+read 3072 9.22
+read 6144 18.7
+read 9216 28.11
+read 12288 38.83
+read 15360 47.5
+picked 16384 files 86 KR 16058
+seconds 59.23
+
+[transfer]
+all 208064057 NAR 23480867 physics 32
+reloaded v2phys_keepNAR_noCoord_mkb180k_transfer.ckpt raw logit max delta 0.0
+
+[adapt]
+Namespace(tag='adapt', source='hc2', steps=512, bs=32, layers=2, lr=4e-05)
+trainable 18958918 frozen 195023875
+step 1 recent CE 0.34207 grad 0.331 seconds 0.6 GB 2.01
+step 16 recent CE 0.31175 grad 0.311 seconds 4.2 GB 2.31
+step 64 recent CE 0.28166 grad 0.34 seconds 15.9 GB 2.31
+step 128 recent CE 0.23323 grad 0.243 seconds 32.1 GB 2.31
+step 192 recent CE 0.20269 grad 0.207 seconds 48.1 GB 2.31
+step 256 recent CE 0.23005 grad 0.284 seconds 64.7 GB 2.31
+step 320 recent CE 0.19976 grad 0.309 seconds 80.9 GB 2.31
+step 384 recent CE 0.20009 grad 0.26 seconds 97.3 GB 2.31
+step 448 recent CE 0.19322 grad 0.236 seconds 113.5 GB 2.31
+step 512 recent CE 0.20927 grad 0.246 seconds 129.9 GB 2.31
+
+[spectrum]
+Namespace(spectral=True, tag='spectrum', source='hc2', steps=512, bs=32, layers=2, lr=4e-05)
+trainable 18490416 frozen 195492377
+step 1 recent CE 0.34205 grad 0.901 seconds 1.5 GB 2.8
+step 16 recent CE 0.30978 grad 0.655 seconds 20.4 GB 3.07
+step 64 recent CE 0.28349 grad 0.62 seconds 81.8 GB 3.08
+step 128 recent CE 0.24915 grad 0.721 seconds 161.5 GB 3.08
+step 192 recent CE 0.22133 grad 0.353 seconds 241.5 GB 3.08
+step 256 recent CE 0.24644 grad 0.549 seconds 319.4 GB 3.08
+step 320 recent CE 0.21684 grad 0.688 seconds 396.8 GB 3.08
+step 384 recent CE 0.21547 grad 0.571 seconds 477.8 GB 3.08
+step 448 recent CE 0.20811 grad 0.562 seconds 534.1 GB 3.08
+step 512 recent CE 0.22354 grad 0.613 seconds 583.7 GB 3.08
+
+[audit]
+mini precursors <=0 0 empty spectra 0
+dev precursors <=0 3 empty spectra 0
+confirm precursors <=0 12 empty spectra 0
+dev
+hcval invalid 3 ppm quantiles50/90/95/99 [ 1.3   4.25  5.64 16.53]
+hcval all 384 {'hc1': [304, 316, 320, 328, 347, 34, 32], 'hc2': [305, 315, 314, 328, 348, 42, 33], 'mk1': [292, 297, 302, 309, 337, 48, 43]}
+hcval clean 208 {'hc1': [162, 163, 166, 171, 184, 22, 24], 'hc2': [160, 164, 163, 172, 186, 27, 24], 'mk1': [153, 151, 154, 157, 174, 35, 33]}
+hcval seen 176 {'hc1': [142, 153, 154, 157, 163, 12, 8], 'hc2': [145, 151, 151, 156, 162, 15, 9], 'mk1': [139, 146, 148, 152, 163, 13, 10]}
+hcval hc1 KR [0.572 0.57  0.005]
+hcval hc2 KR [0.574 0.57  0.005]
+hcval mk1 KR [0.596 0.57  0.009]
+nine invalid 0 ppm quantiles50/90/95/99 [ 1.2   4.35  5.7  12.87]
+nine all 864 {'hc1': [383, 357, 393, 425, 542, 293, 327], 'hc2': [374, 376, 398, 427, 546, 285, 315], 'mk1': [502, 506, 519, 553, 654, 214, 223]}
+nine clean 707 {'hc1': [324, 305, 333, 358, 447, 233, 265], 'hc2': [316, 319, 334, 360, 455, 225, 255], 'mk1': [416, 420, 429, 458, 536, 168, 178]}
+nine seen 157 {'hc1': [59, 52, 60, 67, 95, 60, 62], 'hc2': [58, 57, 64, 67, 91, 60, 60], 'mk1': [86, 86, 90, 95, 118, 46, 45]}
+nine hc1 KR [0.936 0.926 0.001]
+nine hc2 KR [0.933 0.926 0.004]
+nine mk1 KR [0.937 0.926 0.004]
+confirm
+hcval invalid 12 ppm quantiles50/90/95/99 [ 1.17  4.34  5.98 11.14]
+hcval all 512 {'hc1': [399, 397, 401, 413, 455, 49, 58], 'hc2': [393, 401, 400, 415, 453, 62, 55], 'mk1': [381, 378, 393, 404, 441, 69, 64]}
+hcval clean 284 {'hc1': [211, 207, 209, 218, 247, 33, 41], 'hc2': [207, 208, 208, 219, 247, 45, 38], 'mk1': [194, 191, 199, 208, 235, 52, 43]}
+hcval seen 228 {'hc1': [188, 190, 192, 195, 208, 16, 17], 'hc2': [186, 193, 192, 196, 206, 17, 17], 'mk1': [187, 187, 194, 196, 206, 17, 21]}
+hcval hc1 KR [0.558 0.561 0.007]
+hcval hc2 KR [0.558 0.561 0.003]
+hcval mk1 KR [0.575 0.561 0.007]
+nine invalid 0 ppm quantiles50/90/95/99 [ 1.14  4.47  6.1  11.4 ]
+nine all 1728 {'hc1': [762, 764, 792, 878, 1141, 569, 607], 'hc2': [774, 757, 803, 897, 1136, 559, 579], 'mk1': [1009, 1017, 1032, 1094, 1364, 448, 427]}
+nine clean 1398 {'hc1': [627, 630, 654, 723, 940, 439, 484], 'hc2': [639, 626, 667, 739, 934, 432, 458], 'mk1': [832, 839, 850, 902, 1113, 351, 335]}
+nine seen 330 {'hc1': [135, 134, 138, 155, 201, 130, 123], 'hc2': [135, 131, 136, 158, 202, 127, 121], 'mk1': [177, 178, 182, 192, 251, 97, 92]}
+nine hc1 KR [0.937 0.922 0.011]
+nine hc2 KR [0.934 0.922 0.008]
+nine mk1 KR [0.936 0.922 0.007]
+
+[diagnose]
+all 864 {'hc2': 398, 'hc1': 393, 'mk1': 519, 'adapt': 398}
+apis_mellifera 96 {'hc2': 40, 'hc1': 40, 'mk1': 49, 'adapt': 40}
+bacillus_subtilis 96 {'hc2': 51, 'hc1': 47, 'mk1': 65, 'adapt': 49}
+candidatus_endoloripes 96 {'hc2': 38, 'hc1': 37, 'mk1': 51, 'adapt': 37}
+ev<.50 52 {'hc2': 0, 'hc1': 0, 'mk1': 1, 'adapt': 0}
+ev<.80 248 {'hc2': 29, 'hc1': 26, 'mk1': 58, 'adapt': 26}
+ev<.95 334 {'hc2': 175, 'hc1': 172, 'mk1': 246, 'adapt': 177}
+ev>=.95 230 {'hc2': 194, 'hc1': 195, 'mk1': 214, 'adapt': 195}
+h_sapiens 96 {'hc2': 33, 'hc1': 31, 'mk1': 52, 'adapt': 30}
+len11-15 330 {'hc2': 163, 'hc1': 159, 'mk1': 220, 'adapt': 161}
+len16-20 163 {'hc2': 51, 'hc1': 50, 'mk1': 80, 'adapt': 52}
+len21+ 149 {'hc2': 24, 'hc1': 24, 'mk1': 42, 'adapt': 25}
+len6-10 222 {'hc2': 160, 'hc1': 160, 'mk1': 177, 'adapt': 160}
+methanosarcina_mazei 96 {'hc2': 51, 'hc1': 51, 'mk1': 58, 'adapt': 51}
+modFalse 688 {'hc2': 341, 'hc1': 334, 'mk1': 433, 'adapt': 337}
+modTrue 176 {'hc2': 57, 'hc1': 59, 'mk1': 86, 'adapt': 61}
+mus_musculus 96 {'hc2': 39, 'hc1': 37, 'mk1': 49, 'adapt': 38}
+saccharomyces_cerevisiae 96 {'hc2': 48, 'hc1': 52, 'mk1': 69, 'adapt': 52}
+solanum_lycopersicum 96 {'hc2': 55, 'hc1': 54, 'mk1': 70, 'adapt': 57}
+vigna_mungo 96 {'hc2': 43, 'hc1': 44, 'mk1': 56, 'adapt': 44}
+z1 4 {'hc2': 2, 'hc1': 1, 'mk1': 2, 'adapt': 2}
+z2 526 {'hc2': 300, 'hc1': 296, 'mk1': 362, 'adapt': 298}
+z3 271 {'hc2': 88, 'hc1': 88, 'mk1': 138, 'adapt': 90}
+z4 63 {'hc2': 8, 'hc1': 8, 'mk1': 17, 'adapt': 8}
+hc2 C [(0, 0, 0.8935, 0.3355, 0.9268), (1, 3, 0.8472, 0.5868, 0.882), (4, 7, 0.9005, 0.401, 0.9028), (8, 11, 0.8657, 0.5177, 0.8775), (12, 70, 0.7367, 0.9395, 0.7552)]
+hc2 N [(0, 0, 0.7373, 1.0536, 0.787), (1, 3, 0.8553, 0.5685, 0.8809), (4, 7, 0.8582, 0.5482, 0.8654), (8, 11, 0.853, 0.5415, 0.8627), (12, 70, 0.827, 0.6738, 0.8396)]
+mk1 C [(0, 0, 0.9201, 0.301, 0.9627), (1, 3, 0.9008, 0.4014, 0.9392), (4, 7, 0.9404, 0.2203, 0.956), (8, 11, 0.9252, 0.2712, 0.941), (12, 70, 0.8258, 0.627, 0.8704)]
+mk1 N [(0, 0, 0.8229, 0.7473, 0.8707), (1, 3, 0.9086, 0.3484, 0.9345), (4, 7, 0.9097, 0.349, 0.9331), (8, 11, 0.9054, 0.3238, 0.9294), (12, 70, 0.8898, 0.3954, 0.9148)]
+adapt C [(0, 0, 0.8889, 0.3346, 0.9222), (1, 3, 0.8465, 0.5375, 0.8656), (4, 7, 0.9038, 0.3641, 0.8874), (8, 11, 0.8646, 0.4798, 0.8537), (12, 70, 0.7399, 0.8986, 0.7212)]
+adapt N [(0, 0, 0.7234, 1.038, 0.7339), (1, 3, 0.8538, 0.5169, 0.8616), (4, 7, 0.8582, 0.5024, 0.8457), (8, 11, 0.853, 0.5182, 0.8453), (12, 70, 0.8249, 0.614, 0.8182)]
+
+[pair_dev]
+hc2 best hcval, nine 314 398
+hc2 pair hcval, nine 315 399
+hc2 best12 hcval, nine 318 403
+hc2 pair12 hcval, nine 321 409
+mk1 best hcval, nine 302 519
+mk1 pair hcval, nine 303 526
+mk1 best12 hcval, nine 304 519
+mk1 pair12 hcval, nine 307 524
+adapt best hcval, nine 312 398
+adapt pair hcval, nine 312 398
+adapt best12 hcval, nine 314 401
+adapt pair12 hcval, nine 319 403
+
+[lattice_dev]
+Namespace(split='dev', models=['hc2', 'hc1', 'mk1'])
+masks 1248 6.4
+hc2 fullPK HCFM {'total': 384, 'oracle1': 328, 'oracle2': 348, 'oracle3': 358, 'oracle5': 366, 'oracle98': 374, 'best': 314, 'c': 305, 'n': 315, 'alt': 312, 'both_wrong': 42, 'fail_gap>=7': 33, 'best_rank2': 29, 'wrong_side': 23, 'fail_gap<=3': 25, 'resc_by_order': 14, 'high_conf_miss': 18, 'fail_gap4-6': 7, 'mass_fail': 5}
+hc2 fullPK nine {'total': 864, 'oracle1': 427, 'oracle2': 546, 'oracle3': 595, 'oracle5': 679, 'oracle98': 860, 'wrong_side': 178, 'fail_gap>=7': 315, 'high_conf_miss': 135, 'both_wrong': 285, 'best_rank2': 191, 'best': 398, 'c': 374, 'n': 376, 'alt': 359, 'resc_by_order': 29, 'fail_gap<=3': 74, 'fail_gap4-6': 74, 'too_long': 3}
+hc2 noPK HCFM {'total': 384, 'oracle1': 320, 'oracle2': 343, 'oracle3': 353, 'oracle5': 362, 'oracle98': 374, 'best': 313, 'n': 310, 'alt': 310, 'c': 302, 'both_wrong': 46, 'fail_gap>=7': 30, 'wrong_side': 20, 'fail_gap4-6': 12, 'resc_by_order': 7, 'best_rank2': 30, 'fail_gap<=3': 24, 'high_conf_miss': 18, 'mass_fail': 5}
+hc2 noPK nine {'total': 864, 'oracle1': 410, 'oracle2': 523, 'oracle3': 583, 'oracle5': 647, 'oracle98': 860, 'both_wrong': 299, 'fail_gap<=3': 73, 'best_rank2': 196, 'high_conf_miss': 120, 'fail_gap>=7': 333, 'best': 376, 'c': 362, 'n': 346, 'alt': 345, 'wrong_side': 186, 'fail_gap4-6': 79, 'resc_by_order': 34, 'too_long': 3}
+hc1 fullPK HCFM {'total': 384, 'oracle1': 328, 'oracle2': 347, 'oracle3': 355, 'oracle5': 364, 'oracle98': 374, 'best': 320, 'n': 316, 'alt': 314, 'c': 304, 'both_wrong': 34, 'fail_gap>=7': 32, 'best_rank2': 21, 'high_conf_miss': 21, 'fail_gap<=3': 19, 'fail_gap4-6': 8, 'wrong_side': 25, 'resc_by_order': 8, 'mass_fail': 5}
+hc1 fullPK nine {'total': 864, 'oracle1': 425, 'oracle2': 542, 'oracle3': 600, 'oracle5': 683, 'oracle98': 860, 'both_wrong': 293, 'fail_gap<=3': 72, 'best_rank2': 187, 'high_conf_miss': 137, 'wrong_side': 175, 'fail_gap>=7': 327, 'best': 393, 'c': 383, 'n': 357, 'alt': 353, 'resc_by_order': 32, 'fail_gap4-6': 69, 'too_long': 3}
+hc1 noPK HCFM {'total': 384, 'oracle1': 326, 'oracle2': 347, 'oracle3': 353, 'oracle5': 362, 'oracle98': 374, 'best': 319, 'c': 305, 'n': 313, 'alt': 313, 'both_wrong': 36, 'fail_gap>=7': 34, 'high_conf_miss': 20, 'best_rank2': 18, 'fail_gap<=3': 18, 'fail_gap4-6': 8, 'wrong_side': 24, 'resc_by_order': 7, 'mass_fail': 5}
+hc1 noPK nine {'total': 864, 'oracle1': 425, 'oracle2': 538, 'oracle3': 592, 'oracle5': 663, 'oracle98': 860, 'both_wrong': 274, 'fail_gap<=3': 83, 'best_rank2': 169, 'fail_gap>=7': 330, 'high_conf_miss': 115, 'best': 379, 'c': 371, 'n': 349, 'alt': 344, 'wrong_side': 208, 'fail_gap4-6': 69, 'resc_by_order': 46, 'too_long': 3}
+mk1 fullPK HCFM {'total': 384, 'oracle1': 309, 'oracle2': 337, 'oracle3': 353, 'oracle5': 360, 'oracle98': 374, 'best': 302, 'c': 292, 'n': 297, 'alt': 299, 'both_wrong': 48, 'fail_gap<=3': 27, 'best_rank2': 29, 'high_conf_miss': 34, 'fail_gap>=7': 43, 'wrong_side': 29, 'resc_by_order': 7, 'fail_gap4-6': 7, 'mass_fail': 5}
+mk1 fullPK nine {'total': 864, 'oracle1': 553, 'oracle2': 654, 'oracle3': 705, 'oracle5': 755, 'oracle98': 860, 'both_wrong': 214, 'fail_gap<=3': 66, 'best_rank2': 146, 'high_conf_miss': 137, 'fail_gap>=7': 223, 'wrong_side': 128, 'best': 519, 'c': 502, 'n': 506, 'alt': 503, 'fail_gap4-6': 53, 'resc_by_order': 34, 'too_long': 3}
+mk1 noPK HCFM {'total': 384, 'oracle1': 309, 'oracle2': 336, 'oracle3': 353, 'oracle5': 361, 'oracle98': 374, 'best': 302, 'c': 292, 'n': 292, 'alt': 297, 'both_wrong': 46, 'fail_gap<=3': 23, 'best_rank2': 28, 'high_conf_miss': 32, 'fail_gap>=7': 45, 'wrong_side': 31, 'resc_by_order': 7, 'fail_gap4-6': 9, 'mass_fail': 5}
+mk1 noPK nine {'total': 864, 'oracle1': 555, 'oracle2': 651, 'oracle3': 696, 'oracle5': 748, 'oracle98': 860, 'wrong_side': 138, 'fail_gap<=3': 58, 'resc_by_order': 39, 'high_conf_miss': 116, 'n': 504, 'fail_gap>=7': 231, 'best': 516, 'c': 498, 'alt': 493, 'both_wrong': 207, 'best_rank2': 146, 'fail_gap4-6': 56, 'too_long': 3}
+
+[lattice_confirm]
+Namespace(split='confirm', models=['hc2', 'hc1', 'mk1'])
+masks 2240 8.3
+hc2 fullPK HCFM {'total': 512, 'mass_fail': 14, 'oracle1': 415, 'oracle2': 453, 'oracle3': 465, 'oracle5': 475, 'oracle98': 497, 'best': 400, 'c': 393, 'n': 401, 'alt': 400, 'both_wrong': 62, 'fail_gap>=7': 55, 'best_rank2': 46, 'fail_gap4-6': 12, 'fail_gap<=3': 31, 'high_conf_miss': 27, 'wrong_side': 36, 'resc_by_order': 15}
+hc2 fullPK nine {'total': 1728, 'oracle1': 897, 'oracle2': 1136, 'oracle3': 1235, 'oracle5': 1388, 'oracle98': 1717, 'wrong_side': 361, 'fail_gap>=7': 579, 'both_wrong': 559, 'high_conf_miss': 287, 'best': 803, 'c': 774, 'n': 757, 'alt': 734, 'fail_gap4-6': 171, 'fail_gap<=3': 170, 'best_rank2': 354, 'resc_by_order': 94, 'too_long': 5}
+hc1 fullPK HCFM {'total': 512, 'mass_fail': 14, 'oracle1': 413, 'oracle2': 455, 'oracle3': 464, 'oracle5': 476, 'oracle98': 497, 'best': 401, 'c': 399, 'n': 397, 'alt': 398, 'both_wrong': 49, 'fail_gap>=7': 58, 'best_rank2': 33, 'fail_gap4-6': 14, 'high_conf_miss': 29, 'fail_gap<=3': 25, 'wrong_side': 48, 'resc_by_order': 12}
+hc1 fullPK nine {'total': 1728, 'oracle1': 878, 'oracle2': 1141, 'oracle3': 1239, 'oracle5': 1384, 'oracle98': 1717, 'wrong_side': 362, 'fail_gap>=7': 607, 'both_wrong': 569, 'high_conf_miss': 318, 'best': 792, 'c': 762, 'n': 764, 'alt': 730, 'fail_gap4-6': 149, 'fail_gap<=3': 175, 'resc_by_order': 86, 'best_rank2': 360, 'too_long': 5}
+mk1 fullPK HCFM {'total': 512, 'mass_fail': 14, 'oracle1': 404, 'oracle2': 441, 'oracle3': 454, 'oracle5': 471, 'oracle98': 497, 'best': 393, 'c': 381, 'n': 378, 'alt': 385, 'wrong_side': 36, 'fail_gap>=7': 64, 'both_wrong': 69, 'fail_gap<=3': 32, 'best_rank2': 45, 'resc_by_order': 11, 'high_conf_miss': 38, 'fail_gap4-6': 9}
+mk1 fullPK nine {'total': 1728, 'oracle1': 1094, 'oracle2': 1364, 'oracle3': 1456, 'oracle5': 1536, 'oracle98': 1717, 'both_wrong': 448, 'fail_gap>=7': 427, 'best_rank2': 312, 'high_conf_miss': 282, 'best': 1032, 'c': 1009, 'n': 1017, 'alt': 992, 'fail_gap<=3': 170, 'wrong_side': 243, 'fail_gap4-6': 94, 'too_long': 5, 'resc_by_order': 62}
+
+[lattice_extra]
+Namespace(split='confirm', models=['spectrum', 'adapt'])
+masks 2240 8.4
+spectrum fullPK HCFM {'total': 512, 'mass_fail': 14, 'oracle1': 411, 'oracle2': 447, 'oracle3': 461, 'oracle5': 474, 'oracle98': 497, 'best': 399, 'c': 394, 'n': 394, 'alt': 394, 'both_wrong': 66, 'fail_gap>=7': 54, 'best_rank2': 44, 'fail_gap4-6': 16, 'fail_gap<=3': 29, 'high_conf_miss': 19, 'wrong_side': 33, 'resc_by_order': 12}
+spectrum fullPK nine {'total': 1728, 'oracle1': 875, 'oracle2': 1139, 'oracle3': 1257, 'oracle5': 1383, 'oracle98': 1717, 'wrong_side': 347, 'fail_gap>=7': 583, 'both_wrong': 587, 'high_conf_miss': 221, 'best': 789, 'c': 761, 'n': 743, 'alt': 728, 'fail_gap4-6': 176, 'fail_gap<=3': 175, 'best_rank2': 399, 'resc_by_order': 86, 'too_long': 5}
+adapt fullPK HCFM {'total': 512, 'mass_fail': 14, 'oracle1': 413, 'oracle2': 451, 'oracle3': 463, 'oracle5': 475, 'oracle98': 497, 'best': 402, 'c': 389, 'n': 394, 'alt': 396, 'both_wrong': 63, 'fail_gap>=7': 51, 'best_rank2': 44, 'fail_gap4-6': 15, 'fail_gap<=3': 30, 'high_conf_miss': 22, 'wrong_side': 33, 'resc_by_order': 11}
+adapt fullPK nine {'total': 1728, 'oracle1': 878, 'oracle2': 1141, 'oracle3': 1265, 'oracle5': 1398, 'oracle98': 1717, 'wrong_side': 352, 'fail_gap>=7': 585, 'both_wrong': 588, 'high_conf_miss': 217, 'best': 783, 'c': 758, 'n': 733, 'alt': 713, 'fail_gap4-6': 160, 'fail_gap<=3': 195, 'best_rank2': 388, 'resc_by_order': 95, 'too_long': 5}
+
+[gap]
+hc2 both single 663 either 868 dual new 11 lost 76
+hc2 {'all': 1728, 'first_miss': 920, 'own_miss': 583, 'both_missing': 430, 'only_opp': 153, 'rank2_miss': 210, 'force_one_miss': 168, 'force_one_rank2': 154, 'force_two_miss': 214, 'missing_then_visible': 267, 'bridge_oracle': 73, 'bridge_one_enough': 58, 'own_hit': 324, 'rank2_hit': 223, 'force_one_hit': 113, 'force_two_hit': 131, 'correct': 803, 'last': 13}
+mk1 both single 946 either 1080 dual new 4 lost 52
+mk1 {'all': 1728, 'first_miss': 691, 'own_hit': 220, 'both_missing': 369, 'only_opp': 84, 'rank2_hit': 161, 'force_one_hit': 88, 'force_one_rank2': 162, 'force_two_hit': 97, 'correct': 1032, 'own_miss': 453, 'rank2_miss': 209, 'force_one_miss': 149, 'force_two_miss': 189, 'missing_then_visible': 178, 'bridge_oracle': 53, 'bridge_one_enough': 42, 'last': 18}
+
+[ion]
+fragment probe 0 3.5629 0.1
+fragment probe 2048 2.1043 2.4
+fragment probe 4096 1.9917 4.9
+fragment probe 6144 2.0865 7.2
+hc2 0.0 hcval, nine 314 398
+hc2 0.125 hcval, nine 314 397
+hc2 0.25 hcval, nine 313 398
+hc2 0.5 hcval, nine 315 398
+hc2 1.0 hcval, nine 312 393
+mk1 0.0 hcval, nine 302 519
+mk1 0.125 hcval, nine 302 517
+mk1 0.25 hcval, nine 302 514
+mk1 0.5 hcval, nine 302 515
+mk1 1.0 hcval, nine 302 507

@@ -1,0 +1,17 @@
+unique across species, nine 1728 of 1728
+development / confirmation cross-species backbone overlap 4
+nine spectra with zero precursor 0
+hc2 best strict replay / free / disagreement 803 802 1
+hc2 best12 replay only 816
+hc2 pair replay only 807
+hc2 pair12 strict replay / free / disagreement 823 822 1
+mk1 best strict replay / free / disagreement 1032 1032 0
+transfer best strict replay / free / disagreement 1024 1024 0
+adapt best strict replay / free / disagreement 783 783 0
+spectrum best strict replay / free / disagreement 789 789 0
+
+[draft]
+transfer reference from matched raw and kernel 1024
+same exact 1024 vs reference {'gained': 0, 'lost': 0, 'delta_pp': 0.0, 'ci95': [0.0, 0.0], 'p': 1.0}
+permute exact 996 vs reference {'gained': 12, 'lost': 40, 'delta_pp': -1.62, 'ci95': [-2.431, -0.81], 'p': 0.0001275}
+off exact 1014 vs reference {'gained': 16, 'lost': 26, 'delta_pp': -0.579, 'ci95': [-1.331, 0.116], 'p': 0.1641}

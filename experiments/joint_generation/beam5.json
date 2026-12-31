@@ -1,0 +1,134 @@
+{
+  "nine": {
+    "hc2.coord": {
+      "aa_recall": 69.211,
+      "empty": 5,
+      "exact": 148,
+      "hit": 154,
+      "n": 288,
+      "pep_recall": 53.472,
+      "vs_mk1.best": {
+        "ci95": [
+          -15.625,
+          -7.639
+        ],
+        "delta_pp": -11.458,
+        "gained": 3,
+        "lost": 36,
+        "p": 3.609e-08
+      }
+    },
+    "mk1.best": {
+      "aa_recall": 77.556,
+      "empty": 9,
+      "exact": 183,
+      "hit": 187,
+      "n": 288,
+      "pep_recall": 64.931,
+      "vs_hc2.coord": {
+        "ci95": [
+          7.639,
+          15.625
+        ],
+        "delta_pp": 11.458,
+        "gained": 36,
+        "lost": 3,
+        "p": 3.609e-08
+      }
+    },
+    "transfer.best": {
+      "aa_recall": 75.297,
+      "empty": 13,
+      "exact": 180,
+      "hit": 184,
+      "n": 288,
+      "pep_recall": 63.889,
+      "vs_hc2.coord": {
+        "ci95": [
+          6.597,
+          14.583
+        ],
+        "delta_pp": 10.417,
+        "gained": 34,
+        "lost": 4,
+        "p": 6.039e-07
+      },
+      "vs_mk1.best": {
+        "ci95": [
+          -2.778,
+          0.694
+        ],
+        "delta_pp": -1.042,
+        "gained": 2,
+        "lost": 5,
+        "p": 0.4531
+      }
+    }
+  },
+  "nine_unseen": {
+    "hc2.coord": {
+      "aa_recall": 68.942,
+      "empty": 4,
+      "exact": 117,
+      "hit": 122,
+      "n": 233,
+      "pep_recall": 52.361,
+      "vs_mk1.best": {
+        "ci95": [
+          -17.167,
+          -8.155
+        ],
+        "delta_pp": -12.446,
+        "gained": 2,
+        "lost": 31,
+        "p": 1.309e-07
+      }
+    },
+    "mk1.best": {
+      "aa_recall": 77.791,
+      "empty": 5,
+      "exact": 148,
+      "hit": 151,
+      "n": 233,
+      "pep_recall": 64.807,
+      "vs_hc2.coord": {
+        "ci95": [
+          8.155,
+          17.167
+        ],
+        "delta_pp": 12.446,
+        "gained": 31,
+        "lost": 2,
+        "p": 1.309e-07
+      }
+    },
+    "transfer.best": {
+      "aa_recall": 75.361,
+      "empty": 10,
+      "exact": 146,
+      "hit": 149,
+      "n": 233,
+      "pep_recall": 63.948,
+      "vs_hc2.coord": {
+        "ci95": [
+          7.296,
+          16.309
+        ],
+        "delta_pp": 11.588,
+        "gained": 30,
+        "lost": 3,
+        "p": 1.401e-06
+      },
+      "vs_mk1.best": {
+        "ci95": [
+          -3.004,
+          1.288
+        ],
+        "delta_pp": -0.858,
+        "gained": 2,
+        "lost": 4,
+        "p": 0.6875
+      }
+    }
+  }
+}
